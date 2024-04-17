@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sharpman - Барбершоп</title>
+    <!-- Favicon -->
+    <link rel="icon" href="./assets/img/icons/favicon.svg" type="image/svg+xml">
+    <!-- Normalize.css -->
+    <link rel="stylesheet" href="./assets/styles/normalize.css">
+    <!-- Bootstrap 5.0.1-->
+    <link rel="stylesheet" href="./assets/styles/bootstrap.min.css">
+    <!-- Стили -->
+    <link rel="stylesheet" href="./assets/styles/style.css">
+</head>
+
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container-fluid">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <div class="container" id="header__container">
+                    <!-- Логотип и бургер -->
+                    <a class="navbar-brand" href="#"><img src="./assets/img/logos/header__logo__face.svg"
+                            alt="logo"></a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars" id="burger__icon"></i>
+                    </button>
+                    <!-- Ссылки -->
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto me-auto mb-2 mb-lg-0 header__navbar">
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="./index.php#pricelist">Прайс-лист</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Акции</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Наши барберы</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Контакты</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="#">Аккаунт</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main>

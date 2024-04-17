@@ -1,0 +1,325 @@
+/* ================ */
+/* ШРИФТЫ */
+/* ================ */
+@font-face {
+    font-family: 'RB';
+    src: url('../fonts/RexBold/Rex_Bold.ttf');
+}
+
+
+/* ================ */
+/* Общие стили */
+/* ================ */
+* {
+    font-family: 'RB';
+}
+
+
+/* Цвета */
+:root {
+    --black: #111111;
+    --white: #FFFFFF;
+    --bg-body: #f2dac2;
+    --accent-1: #fdbd7d;
+    --accent-2: #c06000;
+}
+
+/* Тело */
+body {
+    background-color: var(--bg-body);
+}
+
+/* Скроллбар */
+*::-webkit-scrollbar {
+    height: 5px;
+    width: 5px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--black);
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--accent-2);
+}
+
+.no__scroll {
+    overflow: hidden;
+}
+
+/* Кнопки */
+button,
+button:focus,
+button:focus-visible {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.button__link {
+    padding: 5px 10px;
+    text-decoration: none;
+    font-size: 24px;
+    color: var(--black);
+    letter-spacing: 5px;
+    border: 1px solid var(--accent-2);
+    background-image: linear-gradient(var(--accent-2), var(--accent-2));
+    background-size: 0% 100%;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: 0% 50%;
+    transition: 0.3s ease-out;
+    position: relative;
+    width: max-content;
+}
+
+.button__link:hover {
+    color: var(--white);
+    background-size: 100% 100%;
+}
+
+/* Ссылки */
+.nav-link {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-link::after {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent-1);
+    content: "";
+    transition: width 0.3s ease-out;
+    padding: inherit;
+}
+
+.nav-link:hover {
+    color: var(--white);
+}
+
+.nav-link:hover:after,
+.nav-link:focus:after {
+    width: 100%;
+}
+
+.active::after {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--accent-1);
+    content: "";
+}
+
+/* Списки */
+ul,
+ol {
+    list-style-type: none;
+}
+
+/* Заголовки секций */
+.section__title__block {
+    padding: 10px 0px;
+    text-align: center;
+    background-color: var(--black);
+    clip-path: polygon(5% 0, 100% 0, 100% 50%, 95% 100%, 0 100%, 0 50%);
+}
+
+.section__title {
+    font-size: 60px;
+    color: var(--white);
+    margin: 0;
+    text-shadow: -2px 2px 0px rgba(255, 255, 255, 0.5);
+}
+
+/* Соединения секций */
+.section__wave__down {
+    position: relative;
+    left: 0;
+}
+
+
+/* ================ */
+/* Шапка */
+/* ================ */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    background-color: transparent;
+    transition: 0.3s ease all;
+}
+
+header .container-fluid {
+    padding: 0 !important;
+}
+
+
+header .navbar-toggler i {
+    font-size: 30px;
+    color: var(--accent-1);
+    transition: 0.3s ease all;
+}
+
+header .navbar-toggler i:focus {
+    color: var(--accent-2);
+}
+
+
+header .nav-link {
+    color: var(--white) !important;
+    font-size: 22px;
+    padding: 0 !important;
+    letter-spacing: 1px;
+}
+
+.header__navbar {
+    gap: 30px;
+}
+
+/* ================ */
+/* Секция Hero */
+/* ================ */
+.section__hero .container-fluid {
+    padding: 0 !important;
+}
+
+.section__hero__body {
+    position: absolute;
+    top: 45vh;
+    left: 10vw;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    text-align: center;
+}
+
+.btn__appointment {
+    padding: 5px 10px;
+    text-decoration: none;
+    font-size: 24px;
+    color: var(--bg-body);
+    letter-spacing: 5px;
+    border: 1px solid var(--accent-1);
+    max-width: 200px;
+    background-image: linear-gradient(var(--accent-1), var(--accent-1));
+    background-size: 0% 100%;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: 0% 50%;
+    transition: 0.3s ease-out;
+    position: relative;
+}
+
+.btn__appointment:hover {
+    color: var(--white);
+    background-size: 100% 100%;
+    text-shadow: 1px 1px 1px #000000;
+}
+
+/* ================ */
+/* Секция Прайс-лист */
+/* ================ */
+
+
+
+
+.section__pricelist .container {
+    max-width: 940px;
+}
+
+.pricelist__services__block,
+.pricelist__services__header {
+    margin-top: 50px;
+}
+
+.pricelist__services__header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.pricelist__services__header div {
+    width: max-content;
+}
+
+.services__title {
+    position: relative;
+    font-size: 40px !important;
+    color: rgb(60, 60, 60);
+    text-decoration: none;
+    text-shadow: -2px 0px 0px rgba(0, 0, 0, 0.5);
+    transition: width 0.3s ease-out;
+}
+
+.services__title::after {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-2);
+    content: "";
+    transition: width 0.3s ease-out;
+}
+
+.services__title:hover {
+    color: var(--black);
+}
+
+.services__title:hover::after,
+.services__title:focus::after {
+    width: 100%;
+}
+
+.service__active {
+    color: var(--black);
+}
+
+.service__active::after {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-2);
+    content: "";
+}
+
+.service {
+    font-size: 25px;
+    letter-spacing: 2px;
+    text-shadow: -1px 0px 0px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: baseline;
+}
+
+.service::after {
+    content: "";
+    border-bottom: 2px dashed var(--accent-2);
+    flex-grow: 1;
+    order: 2;
+    margin: 0 10px
+}
+
+.service__price {
+    order: 3;
+}
+
+footer {
+    margin-top: 100px;
+}
+
+@media (max-width: 992px) {
+    header .container-fluid {
+        padding-right: var(--bs-gutter-x, .75rem) !important;
+        padding-left: var(--bs-gutter-x, .75rem) !important;
+    }
+
+}
