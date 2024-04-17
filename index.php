@@ -9,8 +9,8 @@ include ("./vendor/components/header.php");
             <img src="./assets/img/logos/logo__hero.svg" alt="logo">
             <a href="#" class="btn__appointment">Записаться</a>
         </div>
-        <img src="./assets/img/backgrounds/bg__hero__4k.png" alt="hero" class="img-fluid">
-        <img src="./assets/img/sections/wave.svg" alt="wave" class="img-fluid section__wave__down" id="waveDownLight">
+        <!--<img src="./assets/img/backgrounds/bg__hero__4k.png" alt="hero" class="img-fluid">-->
+        <!--<img src="./assets/img/sections/wave.svg" alt="wave" class="img-fluid section__wave__down" id="waveDownLight">-->
     </div>
 </div>
 

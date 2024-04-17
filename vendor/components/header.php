@@ -46,7 +46,8 @@
                                 <a class="nav-link" href="#">Контакты</a>
                             </li>
                         </ul>
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <hr>
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 header__account">
                             <li class="nav-item">
                                 <a class="nav-link" aria-current="page" href="#">Аккаунт</a>
                             </li>
