@@ -142,6 +142,9 @@ ol {
     left: 0;
 }
 
+.accent {
+    color: var(--accent-1) !important;
+}
 
 /* ================ */
 /* Шапка */
@@ -341,6 +344,55 @@ header .nav-link {
 .service__price {
     order: 3;
 }
+
+
+/* ================ */
+/* Секция Достоинства */
+/* ================ */
+
+.section__internals {
+    margin-top: 100px;
+    padding: 100px 0px;
+    position: relative;
+    z-index: 1;
+    background-color: var(--black);
+}
+
+.section__internals::before {
+    content: "";
+    position: absolute;
+    top: -55px;
+    width: 100%;
+    left: 0;
+    z-index: 2;
+    background: url('../img/sections/blackwave.svg');
+    height: 65px;
+}
+
+.section__internals::after {
+    content: "";
+    position: absolute;
+    bottom: -55px;
+    width: 100%;
+    left: 0;
+    z-index: 2;
+    background: url('../img/sections/blackwave.svg');
+    height: 65px;
+    transform: rotate(180deg);
+}
+
+.internal__img img {
+    max-width: 50px;
+}
+
+.internal__description p {
+    letter-spacing: 1px;
+    font-size: 26px;
+    color: var(--white);
+    text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
+    margin-bottom: 0;
+}
+
 
 footer {
     margin-top: 100px;

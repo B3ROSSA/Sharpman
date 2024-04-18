@@ -114,6 +114,64 @@ include ("./vendor/components/header.php");
         </div>
     </div>
 </section>
+
+<!-- Достоинства -->
+<section class="section__internals">
+    <div class="container-fluid">
+        <div class="container">
+            <div class="row internals__header">
+                <img src="./assets/img/logos/internals__logo.svg" alt="logo">
+            </div>
+            <div class="row d-flex flex-wrap gap-5 mt-5">
+                <div class="col internal d-flex align-items-center justify-content-center gap-3">
+                    <div class="internal__img">
+                        <img src="./assets/img/icons/marker.png" alt="marker">
+                    </div>
+                    <div class="internal__description">
+                        <p>Где находимся?</p>
+                        <p class="accent">ул. Гагарина 10</p>
+                    </div>
+                </div>
+                <div class="col internal d-flex align-items-center justify-content-center gap-3">
+                    <div class="internal__img">
+                        <img src="./assets/img/icons/cash.png" alt="cash">
+                    </div>
+                    <div class="internal__description">
+                        <p>Не понравится?</p>
+                        <p class="accent">Вернём деньги!</p>
+                    </div>
+                </div>
+                <div class="col internal d-flex align-items-center justify-content-center gap-3">
+                    <div class="internal__img">
+                        <img src="./assets/img/icons/clock.png" alt="clock">
+                    </div>
+                    <div class="internal__description">
+                        <p>График работы</p>
+                        <p class="accent">10:00 - 20:00</p>
+                    </div>
+                </div>
+                <!--<div class="col internal">
+                    <div class="internal__img">
+                        <img src="./assets/img/icons/marker.png" alt="marker">
+                    </div>
+                    <div class="internal__description">
+                        <p>Где находимся?</p>
+                        <p>ул. Гагарина 10</p>
+                    </div>
+                </div>
+                <div class="col internal">
+                    <div class="internal__img">
+                        <img src="./assets/img/icons/marker.png" alt="marker">
+                    </div>
+                    <div class="internal__description">
+                        <p>Где находимся?</p>
+                        <p>ул. Гагарина 10</p>
+                    </div>
+                </div>-->
+            </div>
+        </div>
+    </div>
+</section>
 <?php
 include ("./vendor/components/footer.php");
 ?>
