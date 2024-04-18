@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="./assets/styles/normalize.css">
     <!-- Bootstrap 5.0.1-->
     <link rel="stylesheet" href="./assets/styles/bootstrap.min.css">
+    <!-- Splide.css -->
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
     <!-- Стили -->
     <link rel="stylesheet" href="./assets/styles/style.css">
 </head>

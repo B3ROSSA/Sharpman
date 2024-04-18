@@ -172,6 +172,29 @@ include ("./vendor/components/header.php");
         </div>
     </div>
 </section>
+
+<!-- Небольшая галерея -->
+<section id="indexGallery" class="splide index__gallery">
+    <div class="splide__track">
+        <ul class="splide__list">
+            <li class="splide__slide">
+                <img class="img-fluid" src="./assets/img/cuts/1.jpg" alt="cut">
+            </li>
+            <li class="splide__slide">
+                <img class="img-fluid" src="./assets/img/cuts/2.jpg" alt="cut">
+            </li>
+            <li class="splide__slide">
+                <img class="img-fluid" src="./assets/img/cuts/3.jpg" alt="cut">
+            </li>
+            <li class="splide__slide">
+                <img class="img-fluid" src="./assets/img/cuts/4.jpg" alt="cut">
+            </li>
+            <li class="splide__slide">
+                <img class="img-fluid" src="./assets/img/cuts/5.jpg" alt="cut">
+            </li>
+        </ul>
+    </div>
+</section>
 <?php
 include ("./vendor/components/footer.php");
 ?>

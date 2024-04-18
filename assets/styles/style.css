@@ -366,7 +366,7 @@ header .nav-link {
     left: 0;
     z-index: 2;
     background: url('../img/sections/blackwave.svg');
-    height: 65px;
+    height: 60px;
 }
 
 .section__internals::after {
@@ -377,7 +377,7 @@ header .nav-link {
     left: 0;
     z-index: 2;
     background: url('../img/sections/blackwave.svg');
-    height: 65px;
+    height: 60px;
     transform: rotate(180deg);
 }
 
@@ -392,6 +392,28 @@ header .nav-link {
     text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
     margin-bottom: 0;
 }
+
+/* ================ */
+/* Секция Галерея */
+/* ================ */
+
+.index__gallery {
+    padding: 0;
+}
+
+.index__gallery .splide__slide {
+    /*min-height: 500px;*/
+    /*height: 100%;*/
+    /*background-color: green;*/
+    text-align: center;
+    filter: grayscale(1);
+    cursor: grab;
+}
+
+.index__gallery .is-active {
+    filter: grayscale(0);
+}
+
 
 
 footer {
