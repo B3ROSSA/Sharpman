@@ -414,6 +414,60 @@ header .nav-link {
     filter: grayscale(0);
 }
 
+/* ================ */
+/* Секция Контакты */
+/* ================ */
+
+.section__contacts {
+    background-color: var(--black);
+    padding: 100px 0px;
+}
+
+.contacts__header h2 {
+    font-size: 40px;
+    color: var(--accent-1);
+    letter-spacing: 1px;
+    text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
+    text-align: center;
+}
+
+.contact__info__icon,
+.contact__info {
+    font-size: 26px;
+}
+
+.contact__info__icon {
+    color: var(--accent-1);
+    text-shadow: none;
+}
+
+.contact__info>* {
+    color: var(--white);
+    text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    margin: 0 !important;
+}
+
+.contact__info a:not(.contact__body),
+.contact__title p {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-1);
+    text-underline-offset: 3px;
+    transition: 0.3s ease all;
+    letter-spacing: 2px;
+    margin: 0 !important;
+}
+
+.contact__body {
+    font-size: 22px;
+    transition: 0.3s ease all;
+    letter-spacing: 1px;
+}
+
+.contact__info a:hover {
+    color: var(--accent-1);
+}
+
 
 
 footer {

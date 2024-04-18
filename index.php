@@ -150,24 +150,6 @@ include ("./vendor/components/header.php");
                         <p class="accent">10:00 - 20:00</p>
                     </div>
                 </div>
-                <!--<div class="col internal">
-                    <div class="internal__img">
-                        <img src="./assets/img/icons/marker.png" alt="marker">
-                    </div>
-                    <div class="internal__description">
-                        <p>Где находимся?</p>
-                        <p>ул. Гагарина 10</p>
-                    </div>
-                </div>
-                <div class="col internal">
-                    <div class="internal__img">
-                        <img src="./assets/img/icons/marker.png" alt="marker">
-                    </div>
-                    <div class="internal__description">
-                        <p>Где находимся?</p>
-                        <p>ул. Гагарина 10</p>
-                    </div>
-                </div>-->
             </div>
         </div>
     </div>
@@ -193,6 +175,51 @@ include ("./vendor/components/header.php");
                 <img class="img-fluid" src="./assets/img/cuts/5.jpg" alt="cut">
             </li>
         </ul>
+    </div>
+</section>
+
+<!-- Контакты -->
+<section class="section__contacts" id="contacts">
+    <div class="container-fluid">
+        <div class="container">
+            <div class="row contacts__header">
+                <h2>Контакты</h2>
+            </div>
+            <div class="row contacts__map">
+                <script type="text/javascript" charset="utf-8" async
+                    src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A8e37f7dd5d51a909ab7fb50973acbf91fb7c73f72ed006c95dec174e4a590719&amp;width=100%25&amp;height=300&amp;lang=ru_RU&amp;scroll=true"></script>
+            </div>
+            <div class="row contacts__info gap-3 mt-5">
+                <div class="col-12 d-flex align-items-center gap-3 justify-content-center">
+                    <div class="contact__info__icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="contact__info">
+                        <a href="tel:+79081149616">+7-908-114-96-16</a>
+                    </div>
+                </div>
+                <div class="col-12 d-flex gap-3">
+                    <div class="contact__info d-flex gap-2 flex-wrap justify-content-center">
+                        <div class="contact__title d-flex align-items-center gap-3"><i
+                                class="fa-solid fa-clock contact__info__icon"></i>
+                            <p>График работы:</p>
+                        </div>
+                        <p class="contact__body">10:00 - 20:00 | Без выходных</p>
+                    </div>
+                </div>
+                <div class="col-12 d-flex gap-3">
+                    <div class="contact__info d-flex align-items-center justify-content-center gap-2 flex-wrap">
+                        <div class="contact__title d-flex align-items-center gap-3"><i
+                                class="fa-solid fa-location-dot contact__info__icon"></i>
+                            <p>Адрес:</p>
+                        </div>
+                        <a class="contact__body"
+                            href="https://yandex.ru/maps/?um=constructor%3A8e37f7dd5d51a909ab7fb50973acbf91fb7c73f72ed006c95dec174e4a590719&source=constructorLink">ул.
+                            Карла Либкнехта, 3/12к1</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 <?php
