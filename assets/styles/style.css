@@ -402,9 +402,6 @@ header .nav-link {
 }
 
 .index__gallery .splide__slide {
-    /*min-height: 500px;*/
-    /*height: 100%;*/
-    /*background-color: green;*/
     text-align: center;
     filter: grayscale(1);
     cursor: grab;
@@ -421,7 +418,21 @@ header .nav-link {
 .section__contacts {
     background-color: var(--black);
     padding: 100px 0px;
+    position: relative;
+    z-index: 1;
 }
+
+.section__contacts::before {
+    content: "";
+    position: absolute;
+    top: -55px;
+    width: 100%;
+    left: 0;
+    z-index: 2;
+    background: url('../img/sections/blackwave.svg');
+    height: 60px;
+}
+
 
 .contacts__header h2 {
     font-size: 40px;
@@ -468,11 +479,23 @@ header .nav-link {
     color: var(--accent-1);
 }
 
+.contacts__map iframe {
+    padding: 0 !important;
+    border: 2px solid var(--accent-1);
+    box-shadow: -2px 2px 0px rgba(255, 255, 255, 0.5);
+}
 
+/* ================ */
+/* Секция Футер */
+/* ================ */
 
 footer {
     margin-top: 100px;
 }
+
+/* ================ */
+/* Секция Медиа-запросы */
+/* ================ */
 
 @media (min-width: 375px) {
     .header__navbar {

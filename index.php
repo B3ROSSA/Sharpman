@@ -198,8 +198,16 @@ include ("./vendor/components/header.php");
                         <a href="tel:+79081149616">+7-908-114-96-16</a>
                     </div>
                 </div>
-                <div class="col-12 d-flex gap-3">
-                    <div class="contact__info d-flex gap-2 flex-wrap justify-content-center">
+                <div class="col-12 d-flex align-items-center gap-3 justify-content-center">
+                    <div class="contact__info__icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="contact__info">
+                        <a href="mailto:job@sharpman.ru">job@sharpman.ru</a>
+                    </div>
+                </div>
+                <div class="col-12 d-flex justify-content-center gap-3">
+                    <div class="contact__info d-flex flex-column align-items-center">
                         <div class="contact__title d-flex align-items-center gap-3"><i
                                 class="fa-solid fa-clock contact__info__icon"></i>
                             <p>График работы:</p>
@@ -207,8 +215,8 @@ include ("./vendor/components/header.php");
                         <p class="contact__body">10:00 - 20:00 | Без выходных</p>
                     </div>
                 </div>
-                <div class="col-12 d-flex gap-3">
-                    <div class="contact__info d-flex align-items-center justify-content-center gap-2 flex-wrap">
+                <div class="col-12 d-flex justify-content-center gap-3">
+                    <div class="contact__info d-flex flex-column align-items-center">
                         <div class="contact__title d-flex align-items-center gap-3"><i
                                 class="fa-solid fa-location-dot contact__info__icon"></i>
                             <p>Адрес:</p>
