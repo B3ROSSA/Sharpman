@@ -732,6 +732,10 @@ footer ul {
     .contacts__map iframe {
         height: 500px;
     }
+
+    .section__pricelist {
+        padding: 100px 0px;
+    }
 }
 
 @media (min-width: 1200px) {

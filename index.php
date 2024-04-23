@@ -3,7 +3,7 @@ include ("./vendor/components/header.php");
 ?>
 
 <!-- Главная секция -->
-<div class="section__hero">
+<section class="section__hero">
     <div class="container-fluid">
         <div class="section__hero__body">
             <img src="./assets/img/logos/logo__hero.svg" alt="logo">
@@ -12,7 +12,7 @@ include ("./vendor/components/header.php");
         <!--<img src="./assets/img/backgrounds/bg__hero__4k.png" alt="hero" class="img-fluid">-->
         <!--<img src="./assets/img/sections/wave.svg" alt="wave" class="img-fluid section__wave__down" id="waveDownLight">-->
     </div>
-</div>
+</section>
 
 <!-- Прайс-лист -->
 <section class="section__pricelist" id="pricelist">
@@ -203,7 +203,8 @@ include ("./vendor/components/header.php");
                 <script type="text/javascript" charset="utf-8" async
                     src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A8e37f7dd5d51a909ab7fb50973acbf91fb7c73f72ed006c95dec174e4a590719&amp;width=100%25&amp;height=300&amp;lang=ru_RU&amp;scroll=true"></script>
             </div>
-            <div class="row contacts__info gap-3 gap-xl-0 mt-5">
+            <div
+                class="row contacts__info gap-3 justify-content-center justify-content-lg-between flex-column flex-lg-row gap-lg-0 mt-5">
                 <div class="col-12 col-lg-3 d-flex justify-content-center gap-3">
                     <div class="contact__info d-flex flex-column align-items-center">
                         <div class="contact__title d-flex align-items-center gap-3"><i

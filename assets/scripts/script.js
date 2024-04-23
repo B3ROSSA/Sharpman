@@ -4,6 +4,11 @@ const headerHeight = $("header").height();
 jQuery(document).ready(function () {
     if (jQuery(window).width() > 992) {
         $('#header__container').attr('class', 'container');
+        if ($(document).scrollTop() > headerHeight) {
+                header.css("background-color", "#111111");
+            } else {
+                header.css("background-color", "transparent");
+            }
         $(window).scroll(function () {
             if ($(document).scrollTop() > headerHeight) {
                 header.css("background-color", "#111111");
@@ -14,6 +19,14 @@ jQuery(document).ready(function () {
     } else {
         $('#header__container').attr('class', 'container-fluid');
         header.css("background-color", "#111111");
+        $(function(){ 
+        var navMain = $(".navbar-collapse"); 
+        navMain.on("click", "a:not([data-toggle])", null, function () {
+            navMain.collapse('hide');
+            $('#burger__icon').toggleClass('fa-xmark', 300);
+            $('body').toggleClass('no__scroll');
+        });
+    });
     }
 });
 
@@ -36,6 +49,14 @@ $(document).ready(function () {
 $('.navbar-toggler').on('click', function () {
     $('#burger__icon').toggleClass('fa-xmark', 300);
     $('body').toggleClass('no__scroll');
+});
+
+// Плавный скролл
+jQuery(document).ready(function($) {
+    $(".scrollto").click(function(event){     
+        event.preventDefault();
+        $('html,body').animate({scrollTop:$(this.hash).offset().top}, 500);
+    });
 });
 
 // Соединение секций
@@ -80,18 +101,3 @@ $(document).ready(function () {
         $('#complexServices').fadeIn(600);
     })
 });
-
-///function calcScroll() {
-//		let div = document.createElement('div');
-
-//		div.style.width = '50px';
-//		div.style.height = '50px';
-//		div.style.overflowY = 'scroll';
-//		div.style.visibility = 'hidden';
-
-//		document.body.appendChild(div);
-//		let scrollWidth = div.offsetWidth - div.clientWidth;
-//		div.remove();
-
-//		return scrollWidth;
-//	}

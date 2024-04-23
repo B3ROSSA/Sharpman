@@ -36,16 +36,17 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav ms-auto me-auto mb-2 mb-lg-0 header__navbar">
                             <li class="nav-item">
-                                <a class="nav-link" aria-current="page" href="./index.php#pricelist">Прайс-лист</a>
+                                <a class="nav-link scrollto" aria-current="page"
+                                    href="./index.php#pricelist">Прайс-лист</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Акции</a>
+                                <a class="nav-link " href="#">Акции</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Наши барберы</a>
+                                <a class="nav-link " href="#">Наши барберы</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Контакты</a>
+                                <a class="nav-link scrollto" href="./index.php#contacts">Контакты</a>
                             </li>
                         </ul>
                         <hr>
