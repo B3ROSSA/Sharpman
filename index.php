@@ -199,7 +199,7 @@ include ("./vendor/components/header.php");
             <div class="row contacts__header">
                 <h2>Контакты</h2>
             </div>
-            <div class="row contacts__map">
+            <div class="row contacts__map mt-5">
                 <script type="text/javascript" charset="utf-8" async
                     src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A8e37f7dd5d51a909ab7fb50973acbf91fb7c73f72ed006c95dec174e4a590719&amp;width=100%25&amp;height=300&amp;lang=ru_RU&amp;scroll=true"></script>
             </div>
