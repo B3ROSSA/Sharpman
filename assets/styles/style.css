@@ -333,7 +333,7 @@ header .nav-link {
 
 
 .section__pricelist {
-    padding-top: 50px;
+    padding: 100px 0;
 }
 
 .section__pricelist .container {
@@ -356,7 +356,7 @@ header .nav-link {
 
 .services__title {
     position: relative;
-    font-size: 28px !important;
+    font-size: 24px !important;
     color: rgb(60, 60, 60);
     text-decoration: none;
     text-shadow: -1px 0px 0px rgba(0, 0, 0, 0.5);
@@ -368,7 +368,7 @@ header .nav-link {
     position: absolute;
     left: 0;
     width: 0;
-    height: 1px;
+    height: 2px;
     bottom: 1px;
     background-color: var(--accent-2);
     content: "";
@@ -454,17 +454,35 @@ header .nav-link {
     transform: rotate(180deg);
 }
 
-.internal__img img {
-    max-width: 50px;
+.internal__header img {
+    max-width: 35px;
 }
 
-.internal__description p {
+.internal__header h3 {
+    color: var(--white);
+    font-size: 30px;
+    letter-spacing: 2px;
+    text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
+    margin: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-1);
+    text-underline-offset: 5px;
+}
+
+.internal__description {
+    letter-spacing: 1px;
+    color: var(--accent-1);
+    font-size: 22px;
+    margin-left: 35px;
+}
+
+/*.internal__description p {
     letter-spacing: 1px;
     font-size: 26px;
     color: var(--white);
     text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
     margin-bottom: 0;
-}
+}*/
 
 /* ================ */
 /* Секция Галерея */
@@ -507,7 +525,8 @@ header .nav-link {
 }
 
 
-.contacts__header h2 {
+.contacts__header h2,
+.internals__header h2 {
     font-size: 40px;
     color: var(--accent-1);
     letter-spacing: 1px;
@@ -582,8 +601,10 @@ footer ul {
 }
 
 .footer__nav__item .nav-link {
+    font-size: 20px;
     padding: 0;
     color: var(--white);
+    line-height: normal;
 }
 
 .footer__mailing {
@@ -616,7 +637,7 @@ footer ul {
 /* Секция Медиа-запросы */
 /* ================ */
 
-@media (min-width: 375px) {
+@media (min-width: 360px) {
     .header__navbar {
         gap: 10px;
         margin-top: 10px;
@@ -641,7 +662,7 @@ footer ul {
     }
 
     .section__hero__body img {
-        width: 350px;
+        width: 330px;
     }
 
     section {
@@ -649,10 +670,133 @@ footer ul {
     }
 }
 
+@media (min-width: 576px) {
+    .section__hero__body img {
+        width: 450px;
+    }
+
+    .section__hero__body .btn__appointment {
+        font-size: 26px;
+    }
+
+    .internals__header {
+        justify-content: center;
+    }
+
+    .contacts__header h2,
+    .internals__header h2 {
+        font-size: 40px;
+    }
+
+    .contacts__map iframe {
+        height: 400px;
+    }
+}
+
+@media (min-width: 768px) {
+    .service {
+        font-size: 22px;
+    }
+
+    .services__title {
+        font-size: 28px !important;
+    }
+
+    .section__title {
+        font-size: 40px;
+    }
+
+    .section__title,
+    .contacts__header h2,
+    .internals__header h2 {
+        text-shadow: -2px 2px 0px rgba(255, 255, 255, 0.5);
+    }
+
+    .footer__header img {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 900px) {
+    .section__hero__body {
+        left: 15vw;
+    }
+}
+
+@media (min-width: 992px) {
+    .button__link {
+        font-size: 24px;
+    }
+
+    .section__hero__body {
+        left: 15vw;
+    }
+
+    .header__navbar {
+        gap: 30px;
+    }
+
+    .header__account,
+    .header__navbar {
+        margin-top: 0;
+    }
+
+    .contacts__map iframe {
+        height: 500px;
+    }
+}
+
+@media (min-width: 1200px) {
+
+    .section__title,
+    .contacts__header h2,
+    .internals__header h2 {
+        font-size: 50px;
+    }
+
+    .services__title {
+        font-size: 36px !important;
+    }
+
+    .service {
+        font-size: 28px;
+    }
+
+    .internal__header img {
+        max-width: 50px;
+    }
+
+    .internal__header h3 {
+        font-size: 36px;
+        text-shadow: -2px 2px 0px rgba(255, 255, 255, 0.5);
+    }
+
+    .internal__description {
+        font-size: 26px;
+        margin-left: 50px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .section__hero {
+        height: 1080px;
+    }
+
+    .section__hero__body {
+        left: 0;
+        top: 45vh;
+    }
+
+    .section__hero__body img {
+        width: 650px;
+    }
+}
+
+
+
 @media (max-width: 992px) {
     header .container-fluid {
         padding-right: var(--bs-gutter-x, .75rem) !important;
         padding-left: var(--bs-gutter-x, .75rem) !important;
     }
-
 }

@@ -120,35 +120,49 @@ include ("./vendor/components/header.php");
     <div class="container-fluid">
         <div class="container">
             <div class="row internals__header">
-                <img src="./assets/img/logos/internals__logo.svg" alt="logo">
+                <h2>Выбирайте нас!</h2>
             </div>
             <div class="row d-flex flex-wrap gap-5 mt-5">
-                <div class="col internal d-flex align-items-center justify-content-center gap-3">
-                    <div class="internal__img">
+                <div class="col-12 internal">
+                    <div class="internal__header d-flex align-items-center gap-3">
                         <img src="./assets/img/icons/marker.png" alt="marker">
+                        <h3>Где находимся?</h3>
                     </div>
-                    <div class="internal__description">
-                        <p>Где находимся?</p>
-                        <p class="accent">ул. Гагарина 10</p>
-                    </div>
+                    <p class="internal__description ps-3 mt-3">
+                        Наш барбершоп находится в самом центре города Омска, что делает его легкодоступным для всех
+                        клиентов.
+                    </p>
                 </div>
-                <div class="col internal d-flex align-items-center justify-content-center gap-3">
-                    <div class="internal__img">
-                        <img src="./assets/img/icons/cash.png" alt="cash">
+                <div class="col-12 internal">
+                    <div class="internal__header d-flex align-items-center gap-3">
+                        <img src="./assets/img/icons/coffee.png" alt="coffee">
+                        <h3>Приятный бонус</h3>
                     </div>
-                    <div class="internal__description">
-                        <p>Не понравится?</p>
-                        <p class="accent">Вернём деньги!</p>
-                    </div>
+                    <p class="internal__description ps-3 mt-3">
+                        Для каждого клиента у нас есть приятный бонус - чашечка горячего кофе, которая делает посещение
+                        барбершопа
+                        еще более уютным.
+                    </p>
                 </div>
-                <div class="col internal d-flex align-items-center justify-content-center gap-3">
-                    <div class="internal__img">
-                        <img src="./assets/img/icons/clock.png" alt="clock">
+                <div class="col-12 internal">
+                    <div class="internal__header d-flex align-items-center gap-3">
+                        <img src="./assets/img/icons/brush.png" alt="coffee">
+                        <h3>Уютная атмосфера</h3>
                     </div>
-                    <div class="internal__description">
-                        <p>График работы</p>
-                        <p class="accent">10:00 - 20:00</p>
+                    <p class="internal__description ps-3 mt-3">
+                        Уютная атмосфера, созданная в нашем барбершопе, позволяет каждому клиенту максимально
+                        расслабиться и насладиться процессом ухода за собой.
+                    </p>
+                </div>
+                <div class="col-12 internal">
+                    <div class="internal__header d-flex align-items-center gap-3">
+                        <img src="./assets/img/icons/blade.png" alt="blade">
+                        <h3>Профессионализм мастеров</h3>
                     </div>
+                    <p class="internal__description ps-3 mt-3">
+                        Наши барберы обладают мастерством и большим опытом, что гарантирует качественный
+                        сервис и безупречный результат для каждого клиента.
+                    </p>
                 </div>
             </div>
         </div>
@@ -189,24 +203,26 @@ include ("./vendor/components/header.php");
                 <script type="text/javascript" charset="utf-8" async
                     src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A8e37f7dd5d51a909ab7fb50973acbf91fb7c73f72ed006c95dec174e4a590719&amp;width=100%25&amp;height=300&amp;lang=ru_RU&amp;scroll=true"></script>
             </div>
-            <div class="row contacts__info gap-3 mt-5">
-                <div class="col-12 d-flex align-items-center gap-3 justify-content-center">
-                    <div class="contact__info__icon">
-                        <i class="fa-solid fa-phone"></i>
-                    </div>
-                    <div class="contact__info">
-                        <a href="tel:+79081149616">+7-908-114-96-16</a>
-                    </div>
-                </div>
-                <div class="col-12 d-flex align-items-center gap-3 justify-content-center">
-                    <div class="contact__info__icon">
-                        <i class="fa-solid fa-envelope"></i>
-                    </div>
-                    <div class="contact__info">
-                        <a href="mailto:job@sharpman.ru">job@sharpman.ru</a>
+            <div class="row contacts__info gap-3 gap-xl-0 mt-5">
+                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3">
+                    <div class="contact__info d-flex flex-column align-items-center">
+                        <div class="contact__title d-flex align-items-center gap-3"><i
+                                class="fa-solid fa-phone contact__info__icon"></i>
+                            <p>Позвоните нам:</p>
+                        </div>
+                        <a class="contact__body" href="tel:+79081149616">+7-908-114-96-16</a>
                     </div>
                 </div>
-                <div class="col-12 d-flex justify-content-center gap-3">
+                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3">
+                    <div class="contact__info d-flex flex-column align-items-center">
+                        <div class="contact__title d-flex align-items-center gap-3"><i
+                                class="fa-solid fa-envelope contact__info__icon"></i>
+                            <p>Напишите нам:</p>
+                        </div>
+                        <a class="contact__body" href="mailto:job@sharpman.ru">example@sharpman.ru</a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3">
                     <div class="contact__info d-flex flex-column align-items-center">
                         <div class="contact__title d-flex align-items-center gap-3"><i
                                 class="fa-solid fa-clock contact__info__icon"></i>
@@ -215,11 +231,11 @@ include ("./vendor/components/header.php");
                         <p class="contact__body">10:00 - 20:00 | Без выходных</p>
                     </div>
                 </div>
-                <div class="col-12 d-flex justify-content-center gap-3">
+                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3">
                     <div class="contact__info d-flex flex-column align-items-center">
                         <div class="contact__title d-flex align-items-center gap-3"><i
                                 class="fa-solid fa-location-dot contact__info__icon"></i>
-                            <p>Адрес:</p>
+                            <p>Находимся здесь:</p>
                         </div>
                         <a class="contact__body"
                             href="https://yandex.ru/maps/?um=constructor%3A8e37f7dd5d51a909ab7fb50973acbf91fb7c73f72ed006c95dec174e4a590719&source=constructorLink">ул.

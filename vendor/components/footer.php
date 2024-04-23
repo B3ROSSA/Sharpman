@@ -4,14 +4,14 @@
 <footer>
     <div class="container-fluid">
         <div class="container">
-            <div class="row">
+            <div class="row footer__header justify-content-center">
                 <img src="./assets/img/logos/logo__hero.svg" alt="logo">
             </div>
             <div class="row mt-5">
                 <!-- Меню навигации -->
                 <div class="col-sm-12 col-lg-4 d-none d-lg-block footer__navigation">
                     <h2 class="text-start">Меню навигации</h2>
-                    <ul class="footer__nav">
+                    <ul class="footer__nav d-flex flex-column gap-1">
                         <li class="footer__nav__item">
                             <a href="#" class="nav-link">Главная</a>
                         </li>
