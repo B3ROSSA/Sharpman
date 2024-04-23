@@ -1,5 +1,5 @@
 /* ================ */
-/* ШРИФТЫ */
+/* Шрифты */
 /* ================ */
 @font-face {
     font-family: 'RB';
@@ -147,7 +147,6 @@ ol {
     color: var(--accent-1) !important;
 }
 
-
 /* Формы */
 form {
     color: var(--white);
@@ -235,7 +234,6 @@ header {
 header .container-fluid {
     padding: 0 !important;
 }
-
 
 header .navbar-toggler i {
     font-size: 30px;
@@ -331,7 +329,6 @@ header .nav-link {
 /* Секция Прайс-лист */
 /* ================ */
 
-
 .section__pricelist {
     padding: 100px 0;
 }
@@ -418,7 +415,6 @@ header .nav-link {
     order: 3;
 }
 
-
 /* ================ */
 /* Секция Достоинства */
 /* ================ */
@@ -475,14 +471,6 @@ header .nav-link {
     font-size: 22px;
     margin-left: 35px;
 }
-
-/*.internal__description p {
-    letter-spacing: 1px;
-    font-size: 26px;
-    color: var(--white);
-    text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
-    margin-bottom: 0;
-}*/
 
 /* ================ */
 /* Секция Галерея */
@@ -634,7 +622,7 @@ footer ul {
 }
 
 /* ================ */
-/* Секция Медиа-запросы */
+/* Медиа-запросы */
 /* ================ */
 
 @media (min-width: 360px) {
@@ -791,8 +779,6 @@ footer ul {
         width: 650px;
     }
 }
-
-
 
 @media (max-width: 992px) {
     header .container-fluid {

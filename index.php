@@ -246,6 +246,7 @@ include ("./vendor/components/header.php");
         </div>
     </div>
 </section>
+
 <?php
 include ("./vendor/components/footer.php");
 ?>
