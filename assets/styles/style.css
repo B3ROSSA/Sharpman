@@ -653,8 +653,8 @@ footer ul {
         width: 330px;
     }
 
-    section {
-        padding: 0px 10px;
+    .section__pricelist {
+        padding: 10px;
     }
 }
 
