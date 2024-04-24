@@ -475,6 +475,8 @@ footer ul {
     left: 0;
     z-index: 2;
     background: url('../img/sections/wave.svg');
+    background-repeat: no-repeat;
+    background-size: cover;
     height: 65px;
 }
 
@@ -626,6 +628,8 @@ footer ul {
     left: 0;
     z-index: 2;
     background: url('../img/sections/blackwave.svg');
+    background-repeat: no-repeat;
+    background-size: cover;
     height: 60px;
 }
 
@@ -637,6 +641,8 @@ footer ul {
     left: 0;
     z-index: 2;
     background: url('../img/sections/blackwave.svg');
+    background-repeat: no-repeat;
+    background-size: cover;
     height: 60px;
     transform: rotate(180deg);
 }
@@ -700,6 +706,8 @@ footer ul {
     left: 0;
     z-index: 2;
     background: url('../img/sections/blackwave.svg');
+    background-repeat: no-repeat;
+    background-size: cover;
     height: 60px;
 }
 
@@ -776,6 +784,8 @@ footer ul {
     left: 0;
     z-index: 2;
     background: url(../img/sections/blackwave.svg);
+    background-repeat: no-repeat;
+    background-size: cover;
     height: 60px;
 }
 
@@ -1005,6 +1015,12 @@ footer ul {
 
     .lamp__2 {
         right: 300px;
+    }
+}
+
+@media (min-width: 1921px) {
+    .section__hero {
+        background-image: url('../img/backgrounds/bg__hero__4k.png');
     }
 }
 
