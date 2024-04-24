@@ -251,3 +251,11 @@ include ("./vendor/components/header.php");
 <?php
 include ("./vendor/components/footer.php");
 ?>
+<!-- Splide.js -->
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+<!-- Скрипты -->
+<script src="./assets/scripts/sliders.js"></script>
+<script src="./assets/scripts/script-index.js"></script>
+<script src="./assets/scripts/smooth-scroll.js"></script>
+
+</html>

@@ -122,6 +122,48 @@ ol {
     list-style-type: none;
 }
 
+/* Хлебные крошки */
+.breadcrumb-item {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.breadcrumb-item.active {
+    color: var(--accent-2);
+}
+
+.breadcrumb-item.active::after {
+    display: none !important;
+}
+
+.breadcrumb-item a {
+    text-decoration: none;
+    color: var(--black);
+    position: relative;
+    display: inline-block;
+    line-height: normal;
+}
+
+.breadcrumb-item a::after {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent-2);
+    content: "";
+    transition: width 0.3s ease-out;
+    padding: inherit;
+}
+
+.breadcrumb-item a:hover::after {
+    width: 100%;
+}
+
+.breadcrumb-item+.breadcrumb-item::before {
+    color: var(--black);
+}
+
 /* Заголовки секций */
 .section__title__block {
     padding: 10px 0px;
@@ -227,7 +269,7 @@ header {
     top: 0;
     left: 0;
     z-index: 50;
-    background-color: transparent;
+    background-color: var(--black);
     transition: 0.3s ease all;
 }
 
@@ -261,6 +303,66 @@ header .nav-link {
 .header__navbar {
     gap: 30px;
 }
+
+/* ================ */
+/* Футер */
+/* ================ */
+
+footer {
+    padding: 50px 0;
+    background-color: var(--black);
+}
+
+footer h2 {
+    font-size: 26px;
+    color: var(--white);
+    text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-1);
+    text-underline-offset: 5px;
+    margin-bottom: 20px;
+}
+
+footer ul {
+    padding: 0;
+}
+
+.footer__nav__item .nav-link {
+    font-size: 20px;
+    padding: 0;
+    color: var(--white);
+    line-height: normal;
+}
+
+.footer__mailing {
+    display: flex;
+    justify-content: center;
+}
+
+.form__mailing {
+    max-width: 315px;
+}
+
+.social__links i {
+    filter: grayscale(1);
+    transition: 0.3s ease all;
+    color: var(--accent-1);
+    font-size: 26px;
+}
+
+.social__links i:hover {
+    filter: grayscale(0);
+}
+
+
+.copyright {
+    color: var(--form-text);
+    letter-spacing: 2px;
+}
+
+/* ================================================================================================================ */
+/* ================ ================ ============= ГЛАВНАЯ СТРАНИЦА ============= ================ ================ */
+/* ================================================================================================================ */
 
 /* ================ */
 /* Секция Hero */
@@ -565,60 +667,17 @@ header .nav-link {
     box-shadow: -2px 2px 0px rgba(255, 255, 255, 0.5);
 }
 
-/* ================ */
-/* Секция Футер */
-/* ================ */
+/* ================================================================================================================ */
+/* ================= ================= ================= АКЦИИ ================ ================= ================= */
+/* ================================================================================================================ */
 
-footer {
-    padding: 50px 0;
-    background-color: var(--black);
+.section__stocks {
+    margin-top: 83px;
+    padding: 10px;
 }
 
-footer h2 {
-    font-size: 26px;
-    color: var(--white);
-    text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
-    text-decoration: underline;
-    text-decoration-color: var(--accent-1);
-    text-underline-offset: 5px;
-    margin-bottom: 20px;
-}
-
-footer ul {
-    padding: 0;
-}
-
-.footer__nav__item .nav-link {
-    font-size: 20px;
-    padding: 0;
-    color: var(--white);
-    line-height: normal;
-}
-
-.footer__mailing {
-    display: flex;
-    justify-content: center;
-}
-
-.form__mailing {
-    max-width: 315px;
-}
-
-.social__links i {
-    filter: grayscale(1);
-    transition: 0.3s ease all;
-    color: var(--accent-1);
-    font-size: 26px;
-}
-
-.social__links i:hover {
-    filter: grayscale(0);
-}
-
-
-.copyright {
-    color: var(--form-text);
-    letter-spacing: 2px;
+.section__stocks .container {
+    max-width: 940px;
 }
 
 /* ================ */

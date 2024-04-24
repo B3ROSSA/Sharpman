@@ -25,7 +25,7 @@
             <nav class="navbar navbar-expand-lg navbar-light">
                 <div class="container" id="header__container">
                     <!-- Логотип и бургер -->
-                    <a class="navbar-brand" href="#"><img src="./assets/img/logos/header__logo__face.svg"
+                    <a class="navbar-brand" href="./index.php"><img src="./assets/img/logos/header__logo__face.svg"
                             alt="logo"></a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -40,10 +40,10 @@
                                     href="./index.php#pricelist">Прайс-лист</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link " href="#">Акции</a>
+                                <a class="nav-link" href="./stocks.php">Акции</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link " href="#">Наши барберы</a>
+                                <a class="nav-link" href="#">Наши барберы</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link scrollto" href="./index.php#contacts">Контакты</a>

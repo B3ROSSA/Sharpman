@@ -71,10 +71,5 @@
 <script src="./assets/scripts/bootstrap.min.js"></script>
 <!-- Jquery 3.7.1 -->
 <script src="./assets/scripts/jquery-3.7.1.min.js"></script>
-<!-- Splide.js -->
-<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
 <!-- Скрипты -->
-<script src="./assets/scripts/sliders.js"></script>
 <script src="./assets/scripts/script.js"></script>
-
-</html>
