@@ -164,6 +164,17 @@ ol {
     color: var(--black);
 }
 
+/* Разделительная линия */
+.hr__dividing {
+    width: 100%;
+    border: 2px dashed var(--accent-2);
+    background-color: transparent;
+    opacity: 1;
+    height: 0 !important;
+    box-sizing: border-box;
+    margin: 30px 0px;
+}
+
 /* Заголовки секций */
 .section__title__block {
     padding: 10px 0px;
@@ -358,6 +369,84 @@ footer ul {
 .copyright {
     color: var(--form-text);
     letter-spacing: 2px;
+}
+
+/* Лампочки */
+.lamp__1,
+.lamp__2 {
+    position: absolute;
+    animation: lamp__brightness 6s infinite;
+    display: none;
+}
+
+.lamp__1 {
+    top: 0;
+    left: 40px;
+    filter: brightness(0.5);
+}
+
+.lamp__2 {
+    top: -150px;
+    right: 40px;
+    filter: brightness(0.5);
+}
+
+.lamp__1::after,
+.lamp__2::after {
+    position: absolute;
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 360%;
+    bottom: 25px;
+    left: 20px;
+    z-index: -1;
+    box-shadow: 0px 0px 60px 50px var(--accent-1);
+    animation: lamp__light 6s infinite;
+}
+
+@keyframes lamp__brightness {
+    0% {
+        filter: brightness(1);
+    }
+
+    25% {
+        filter: brightness(0.75);
+    }
+
+    50% {
+        filter: brightness(1);
+    }
+
+    75% {
+        filter: brightness(0.5);
+    }
+
+    100% {
+        filter: brightness(1);
+    }
+}
+
+@keyframes lamp__light {
+    0% {
+        box-shadow: 0px 0px 60px 50px var(--accent-1);
+    }
+
+    25% {
+        box-shadow: 0px 0px 30px 20px var(--accent-1);
+    }
+
+    50% {
+        box-shadow: 0px 0px 60px 50px var(--accent-1);
+    }
+
+    75% {
+        box-shadow: 0px 0px 0px 0px var(--accent-1);
+    }
+
+    100% {
+        box-shadow: 0px 0px 60px 50px var(--accent-1);
+    }
 }
 
 /* ================================================================================================================ */
@@ -668,16 +757,72 @@ footer ul {
 }
 
 /* ================================================================================================================ */
-/* ================= ================= ================= АКЦИИ ================ ================= ================= */
+/* ================= ================= ========= АКЦИИ И НАШИ БАРБЕРЫ ========= ================= ================= */
 /* ================================================================================================================ */
 
-.section__stocks {
+.section__stocks,
+.section__barbers {
     margin-top: 83px;
-    padding: 10px;
+    padding: 10px 10px 100px 10px;
+    position: relative;
 }
 
-.section__stocks .container {
+.section__stocks::after,
+.section__barbers::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+    z-index: 2;
+    background: url(../img/sections/blackwave.svg);
+    height: 60px;
+}
+
+.section__stocks .container,
+.section__barbers .container {
     max-width: 940px;
+}
+
+.stock__img,
+.barber__img {
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+}
+
+.stock__img img,
+.barber__img img {
+    max-height: 200px;
+}
+
+.barber__img img {
+    outline: 2px solid var(--accent-2);
+    box-shadow: -4px 4px 0px rgb(0 0 0 / 50%);
+}
+
+.stock__title,
+.barber__name {
+    font-size: 26px;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-2);
+    text-underline-offset: 5px;
+    text-shadow: -1px 0px 0px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+.stock__description,
+.barber__description {
+    font-size: 18px;
+}
+
+.stocks .hr__dividing:last-of-type,
+.barbers .hr__dividing:last-of-type {
+    display: none;
+}
+
+.barber__button .button__link {
+    font-size: 18px;
 }
 
 /* ================ */
@@ -762,6 +907,11 @@ footer ul {
     .footer__header img {
         max-width: 720px;
     }
+
+    .section__stocks,
+    .section__barbers {
+        padding: 100px 10px;
+    }
 }
 
 @media (min-width: 900px) {
@@ -826,6 +976,11 @@ footer ul {
         font-size: 26px;
         margin-left: 50px;
     }
+
+    .lamp__1,
+    .lamp__2 {
+        display: block;
+    }
 }
 
 @media (min-width: 1400px) {
@@ -842,6 +997,17 @@ footer ul {
         width: 650px;
     }
 }
+
+@media (min-width: 1800px) {
+    .lamp__1 {
+        left: 300px;
+    }
+
+    .lamp__2 {
+        right: 300px;
+    }
+}
+
 
 @media (max-width: 992px) {
     header .container-fluid {

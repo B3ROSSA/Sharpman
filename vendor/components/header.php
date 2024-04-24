@@ -40,10 +40,10 @@
                                     href="./index.php#pricelist">Прайс-лист</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="./stocks.php">Акции</a>
+                                <a class="nav-link" id="stocks" href="./stocks.php">Акции</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Наши барберы</a>
+                                <a class="nav-link" id="barbers" href="./barbers.php">Наши барберы</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link scrollto" href="./index.php#contacts">Контакты</a>
