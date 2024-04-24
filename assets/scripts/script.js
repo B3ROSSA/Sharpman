@@ -26,9 +26,22 @@ $(document).ready(function () {
     });
 });
 
-//$(document).ready(function () {
-//    $(window).resize(function () {
-//        let waveHeight = $("#waveDownLight").height();
-//        $("#waveDownLight").css('bottom', waveHeight);
-//    });
-//});
+// Кнопка "Наверх"
+let backTT = $(".back-to-top");
+function backToTop() {
+    if ($(window.innerWidth) < 1200) {
+        backTT.hide();
+    } else {
+        $(window).on("scroll", () => {
+            if ($(this).scrollTop() >= 50) {
+                backTT.fadeIn();
+            } else {
+                backTT.fadeOut();
+            }
+        });
+        backTT.on("click", function goTop() {
+            $("body, html").animate({ scrollTop: 0 }, 500);
+        });
+    }
+}
+backToTop();

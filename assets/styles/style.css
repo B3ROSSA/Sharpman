@@ -79,6 +79,54 @@ button:focus-visible {
     background-size: 100% 100%;
 }
 
+/* Кнопка "Наверх" */
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(194, 97, 0, 0.5);
+    border-color: transparent;
+    display: none;
+    cursor: pointer;
+    z-index: 50;
+}
+
+.back-to-top:hover,
+.back-to-top:focus {
+    outline: none;
+    background-color: rgba(194, 97, 0);
+    transition: 0.3s ease-in-out;
+}
+
+/* Центрирование стрелки */
+.back-to-top::before,
+.back-to-top::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Палочка стрелки */
+.back-to-top::before {
+    width: 0px;
+    height: 15px;
+    border: 3px solid white;
+    background-color: white;
+}
+
+/* Наконечник стрелки */
+.back-to-top::after {
+    width: 15px;
+    height: 15px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    border-top: 5px solid white;
+    border-left: 5px solid white;
+}
+
 /* Ссылки */
 .nav-link {
     position: relative;
