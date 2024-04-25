@@ -10,6 +10,8 @@ jQuery(document).ready(function () {
     }
 })
 
+
+
 //Кнопка бургера
 $('.navbar-toggler').on('click', function () {
     $('#burger__icon').toggleClass('fa-xmark', 300);
@@ -45,3 +47,18 @@ function backToTop() {
     }
 }
 backToTop();
+
+// Выключение кнопки
+jQuery(document).ready(function () {
+    if ($('#personalDataAgree').prop('checked') === false) {
+        $("#subNewsLetter").prop("disabled", true);
+    }
+    $('#personalDataAgree').on('change', function () {
+        if ($('#personalDataAgree').prop('checked') === true) {
+            $("#subNewsLetter").prop("disabled", false);
+        }
+        else {
+            $("#subNewsLetter").prop("disabled", true);
+        }
+    })
+})

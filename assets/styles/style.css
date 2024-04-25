@@ -57,6 +57,15 @@ button:focus-visible {
     outline: none !important;
 }
 
+button:disabled {
+    filter: brightness(0.5);
+}
+
+button:hover:disabled {
+    background-size: 0% 100%;
+    color: var(--white);
+}
+
 .button__link {
     padding: 5px 10px;
     text-decoration: none;
@@ -317,6 +326,30 @@ form input:autofill {
 .btn__form:hover {
     color: var(--black);
     background-size: 100% 100%;
+}
+
+.errorMessage {
+    color: var(--accent-2);
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+/* Модальные окна */
+.modal-content {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--accent-1);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--accent-1);
+}
+
+.modal__btn {
+    color: var(--accent-1);
 }
 
 /* ================ */

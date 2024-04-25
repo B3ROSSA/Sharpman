@@ -32,18 +32,19 @@
 
                 <!-- Форма рассылки -->
                 <div class="col-sm-12 col-lg-4 footer__mailing">
-                    <form action="#" class="form__mailing">
+                    <form class="form__mailing">
                         <h2 class="text-center">Подпишитесь на рассылку</h2>
                         <div class="mb-3">
                             <input type="email" class="form-control" id="email" aria-describedby="emailHelp"
-                                placeholder="Email" autocomplete="true">
+                                placeholder="Email" autocomplete="true" name="email">
                         </div>
                         <div class="mb-3 form-check">
                             <input type="checkbox" class="form-check-input" id="personalDataAgree">
                             <label class="form-check-label" for="personalDataAgree">Я согласен(на) на обработку
                                 персональных данных.</label>
                         </div>
-                        <button type="submit" class="btn__form">Подписаться</button>
+                        <div id="errorMessage" class="errorMessage col-sm-12 d-flex mb-3 gap-2 align-items-center"></div>
+                        <button type="submit" class="btn__form" id="subNewsLetter">Подписаться</button>
                     </form>
                 </div>
 
@@ -64,6 +65,29 @@
         </div>
     </div>
 </footer>
+
+
+<!-- Успешная подписка на рассылку -->
+<div class="modal fade modal__success__newsletter" id="staticBackdrop" data-bs-backdrop="static"
+    data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title d-flex align-items-center gap-3" id="staticBackdropLabel">Успешно!</h5>
+                <i class="fa-solid fa-xmark" data-bs-dismiss="modal" aria-label="Close"></i>
+            </div>
+            <div class="modal-body">
+                <i class="fa-regular fa-circle-check me-2" style="color: #00ff00;"></i> Проверьте свою почту <span
+                    id="user__email" class="accent"></span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn modal__btn" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 </body>
 <!-- FontAwesome - Иконки -->
 <script src="https://kit.fontawesome.com/2b9ec3f5f6.js" crossorigin="anonymous"></script>
@@ -73,3 +97,4 @@
 <script src="./assets/scripts/jquery-3.7.1.min.js"></script>
 <!-- Скрипты -->
 <script src="./assets/scripts/script.js"></script>
+<script src="./vendor/ajax/newsletter.js"></script>
