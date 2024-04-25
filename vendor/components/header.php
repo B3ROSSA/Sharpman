@@ -17,6 +17,8 @@ include ('core.php');
     <link rel="stylesheet" href="./assets/styles/bootstrap.min.css">
     <!-- Splide.css -->
     <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="./assets/styles/animate.min.css">
     <!-- Стили -->
     <link rel="stylesheet" href="./assets/styles/style.css">
 </head>

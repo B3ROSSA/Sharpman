@@ -4,12 +4,12 @@
 <footer>
     <div class="container-fluid">
         <div class="container">
-            <div class="row footer__header justify-content-center">
+            <div class="row footer__header justify-content-center wow fadeInDown">
                 <img src="./assets/img/logos/logo__hero.svg" alt="logo">
             </div>
             <div class="row mt-5">
                 <!-- Меню навигации -->
-                <div class="col-sm-12 col-lg-4 d-none d-lg-block footer__navigation">
+                <div class="col-sm-12 col-lg-4 d-none d-lg-block footer__navigation wow fadeInLeft">
                     <h2 class="text-start">Меню навигации</h2>
                     <ul class="footer__nav d-flex flex-column gap-1">
                         <li class="footer__nav__item">
@@ -31,7 +31,7 @@
                 </div>
 
                 <!-- Форма рассылки -->
-                <div class="col-sm-12 col-lg-4 footer__mailing">
+                <div class="col-sm-12 col-lg-4 footer__mailing wow fadeInLeft">
                     <form class="form__mailing">
                         <h2 class="text-center">Подпишитесь на рассылку</h2>
                         <div class="mb-3">
@@ -43,13 +43,14 @@
                             <label class="form-check-label" for="personalDataAgree">Я согласен(на) на обработку
                                 персональных данных.</label>
                         </div>
-                        <div id="errorMessage" class="errorMessage col-sm-12 d-flex mb-3 gap-2 align-items-center"></div>
+                        <div id="errorMessage" class="errorMessage col-sm-12 d-flex mb-3 gap-2 align-items-center">
+                        </div>
                         <button type="submit" class="btn__form" id="subNewsLetter">Подписаться</button>
                     </form>
                 </div>
 
                 <!-- Мы в соц. сетях -->
-                <div class="col-sm-12 col-lg-4 mt-5 mt-lg-0 footer__social__links">
+                <div class="col-sm-12 col-lg-4 mt-5 mt-lg-0 footer__social__links wow fadeInLeft">
                     <h2 class="text-center text-lg-end">Мы в социальных сетях</h2>
                     <div class="social__links d-flex justify-content-center gap-3 justify-content-lg-end">
                         <a href="#"><i class="fa-brands fa-pinterest"></i></a>
@@ -59,7 +60,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row mt-5">
+            <div class="row mt-5 wow fadeInDown">
                 <div class="col text-center copyright">© 2024 Барбершоп The Sharpman</div>
             </div>
         </div>
@@ -95,6 +96,8 @@
 <script src="./assets/scripts/bootstrap.min.js"></script>
 <!-- Jquery 3.7.1 -->
 <script src="./assets/scripts/jquery-3.7.1.min.js"></script>
+<!-- WOW.js -->
+<script src="./assets/scripts/wow.min.js"></script>
 <!-- Скрипты -->
 <script src="./assets/scripts/script.js"></script>
 <script src="./vendor/ajax/newsletter.js"></script>

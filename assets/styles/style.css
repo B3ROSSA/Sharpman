@@ -282,7 +282,7 @@ form input {
     box-shadow: none !important;
     color: var(--white) !important;
     padding: 5px 0px !important;
-    letter-spacing: inherit;
+    letter-spacing: 2px;
 }
 
 form input::placeholder {

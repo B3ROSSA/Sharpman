@@ -1,5 +1,7 @@
+
 // Анимация иконки бургера
 jQuery(document).ready(function () {
+    new WOW().init();
     if (jQuery(window).width() < 992) {
         var navMain = $(".navbar-collapse"); 
         navMain.on("click", "a:not([data-toggle])", null, function () {

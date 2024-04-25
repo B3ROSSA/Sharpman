@@ -12,13 +12,13 @@ include ("./vendor/components/header.php");
         </div>
     </div>
     <div class="container">
-        <div class="row">
+        <div class="row wow fadeInDown">
             <div class="section__title__block">
                 <h2 class="section__title">Актуальные акции</h2>
             </div>
         </div>
         <!-- Хлебные крошки -->
-        <div class="row mt-3">
+        <div class="row mt-3 wow fadeInDown">
             <div class="col-12">
                 <nav style="--bs-breadcrumb-divider: '|';" aria-label="breadcrumb">
                     <ol class="breadcrumb">
@@ -31,7 +31,7 @@ include ("./vendor/components/header.php");
         <!-- Акции -->
         <div class="row stocks">
 
-            <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock">
+            <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock wow fadeInLeft">
                 <div class="stock__img">
                     <img src="./assets/img/stocks/sertificate.png" alt="sertificate">
                 </div>
@@ -49,9 +49,9 @@ include ("./vendor/components/header.php");
                 </div>
             </div>
 
-            <hr class="hr__dividing">
+            <hr class="hr__dividing wow fadeInLeft">
 
-            <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock">
+            <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock wow fadeInLeft">
                 <div class="stock__img">
                     <img src="./assets/img/stocks/tickets.png" alt="tickets">
                 </div>
@@ -68,9 +68,9 @@ include ("./vendor/components/header.php");
                 </div>
             </div>
 
-            <hr class="hr__dividing">
+            <hr class="hr__dividing wow fadeInLeft">
 
-            <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock">
+            <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock wow fadeInLeft">
                 <div class="stock__img">
                     <img src="./assets/img/stocks/add__friends.png" alt="friends">
                 </div>
@@ -88,7 +88,7 @@ include ("./vendor/components/header.php");
                 </div>
             </div>
 
-            <hr class="hr__dividing">
+            <hr class="hr__dividing wow fadeInLeft">
 
         </div>
     </div>

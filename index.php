@@ -5,7 +5,7 @@ include ("./vendor/components/header.php");
 <!-- Главная секция -->
 <section class="section__hero">
     <div class="container-fluid">
-        <div class="section__hero__body">
+        <div class="section__hero__body wow fadeInDown">
             <img src="./assets/img/logos/logo__hero.svg" alt="logo">
             <a href="#" class="btn__appointment">Записаться</a>
         </div>
@@ -17,12 +17,12 @@ include ("./vendor/components/header.php");
 <!-- Прайс-лист -->
 <section class="section__pricelist" id="pricelist">
     <div class="container">
-        <div class="row">
+        <div class="row wow fadeInDown">
             <div class="section__title__block">
                 <h2 class="section__title">Прайс-лист на услуги</h2>
             </div>
         </div>
-        <div class="row pricelist__services__header">
+        <div class="row pricelist__services__header wow fadeInDown">
             <div><a class="services__title service__active" href="#" id="btnMainServices">Основные</a></div>
             <div><a class="services__title" href="#" id="btnAdditionalServices">Допонительные</a></div>
             <div><a class="services__title" href="#" id="btnComplexServices">Комплексные</a></div>
@@ -109,7 +109,7 @@ include ("./vendor/components/header.php");
                 </li>
             </ul>
         </div>
-        <div class="row pricelist__button d-flex justify-content-center">
+        <div class="row pricelist__button d-flex justify-content-center wow fadeInDown">
             <a href="#" class="button__link">Оформить запись</a>
         </div>
     </div>
@@ -119,11 +119,11 @@ include ("./vendor/components/header.php");
 <section class="section__internals">
     <div class="container-fluid">
         <div class="container">
-            <div class="row internals__header">
+            <div class="row internals__header wow fadeInDown">
                 <h2>Выбирайте нас!</h2>
             </div>
             <div class="row d-flex flex-wrap gap-5 mt-5">
-                <div class="col-12 internal">
+                <div class="col-12 internal wow fadeInLeft">
                     <div class="internal__header d-flex align-items-center gap-3">
                         <img src="./assets/img/icons/marker.png" alt="marker">
                         <h3>Где находимся?</h3>
@@ -133,7 +133,7 @@ include ("./vendor/components/header.php");
                         клиентов.
                     </p>
                 </div>
-                <div class="col-12 internal">
+                <div class="col-12 internal wow fadeInLeft">
                     <div class="internal__header d-flex align-items-center gap-3">
                         <img src="./assets/img/icons/coffee.png" alt="coffee">
                         <h3>Приятный бонус</h3>
@@ -144,7 +144,7 @@ include ("./vendor/components/header.php");
                         еще более уютным.
                     </p>
                 </div>
-                <div class="col-12 internal">
+                <div class="col-12 internal wow fadeInLeft">
                     <div class="internal__header d-flex align-items-center gap-3">
                         <img src="./assets/img/icons/brush.png" alt="coffee">
                         <h3>Уютная атмосфера</h3>
@@ -154,7 +154,7 @@ include ("./vendor/components/header.php");
                         расслабиться и насладиться процессом ухода за собой.
                     </p>
                 </div>
-                <div class="col-12 internal">
+                <div class="col-12 internal wow fadeInLeft">
                     <div class="internal__header d-flex align-items-center gap-3">
                         <img src="./assets/img/icons/blade.png" alt="blade">
                         <h3>Профессионализм мастеров</h3>
@@ -196,16 +196,16 @@ include ("./vendor/components/header.php");
 <section class="section__contacts" id="contacts">
     <div class="container-fluid">
         <div class="container">
-            <div class="row contacts__header">
+            <div class="row contacts__header wow fadeInDown">
                 <h2>Контакты</h2>
             </div>
-            <div class="row contacts__map mt-5">
+            <div class="row contacts__map mt-5 wow fadeInDown">
                 <script type="text/javascript" charset="utf-8" async
                     src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A8e37f7dd5d51a909ab7fb50973acbf91fb7c73f72ed006c95dec174e4a590719&amp;width=100%25&amp;height=300&amp;lang=ru_RU&amp;scroll=true"></script>
             </div>
             <div
                 class="row contacts__info gap-3 justify-content-center justify-content-lg-between flex-column flex-lg-row gap-lg-0 mt-5">
-                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3">
+                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3 wow fadeInLeft">
                     <div class="contact__info d-flex flex-column align-items-center">
                         <div class="contact__title d-flex align-items-center gap-3"><i
                                 class="fa-solid fa-phone contact__info__icon"></i>
@@ -214,7 +214,7 @@ include ("./vendor/components/header.php");
                         <a class="contact__body" href="tel:+79081149616">+7-908-114-96-16</a>
                     </div>
                 </div>
-                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3">
+                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3 wow fadeInLeft">
                     <div class="contact__info d-flex flex-column align-items-center">
                         <div class="contact__title d-flex align-items-center gap-3"><i
                                 class="fa-solid fa-envelope contact__info__icon"></i>
@@ -223,7 +223,7 @@ include ("./vendor/components/header.php");
                         <a class="contact__body" href="mailto:job@sharpman.ru">example@sharpman.ru</a>
                     </div>
                 </div>
-                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3">
+                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3 wow fadeInLeft">
                     <div class="contact__info d-flex flex-column align-items-center">
                         <div class="contact__title d-flex align-items-center gap-3"><i
                                 class="fa-solid fa-clock contact__info__icon"></i>
@@ -232,7 +232,7 @@ include ("./vendor/components/header.php");
                         <p class="contact__body">10:00 - 20:00 | Без выходных</p>
                     </div>
                 </div>
-                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3">
+                <div class="col-12 col-lg-3 d-flex justify-content-center gap-3 wow fadeInLeft">
                     <div class="contact__info d-flex flex-column align-items-center">
                         <div class="contact__title d-flex align-items-center gap-3"><i
                                 class="fa-solid fa-location-dot contact__info__icon"></i>
