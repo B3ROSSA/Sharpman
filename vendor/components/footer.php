@@ -32,7 +32,7 @@
 
                 <!-- Форма рассылки -->
                 <div class="col-sm-12 col-lg-4 footer__mailing wow fadeInLeft">
-                    <form class="form__mailing">
+                    <form class="form__mailing" id="form__mailing">
                         <h2 class="text-center">Подпишитесь на рассылку</h2>
                         <div class="mb-3">
                             <input type="email" class="form-control" id="email" aria-describedby="emailHelp"
@@ -45,7 +45,7 @@
                         </div>
                         <div id="errorMessage" class="errorMessage col-sm-12 d-flex mb-3 gap-2 align-items-center">
                         </div>
-                        <button type="submit" class="btn__form" id="subNewsLetter">Подписаться</button>
+                        <button type="submit" class="btn__form" id="subNewsLetter" disabled>Подписаться</button>
                     </form>
                 </div>
 

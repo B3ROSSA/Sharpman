@@ -43,11 +43,11 @@ include ("./vendor/components/header.php");
                 <form class="form__account" action="#" method="post" id="formReg" style="display: none;">
 
                     <div class="mb-3">
-                        <input type="text" name="reg__user__surname" id="reg__user__surname" placeholder="Фамилия">
+                        <input type="text" name="reg__user__surname" id="reg__user__surname" placeholder="Фамилия*">
                     </div>
 
                     <div class="mb-3">
-                        <input type="text" name="reg__user__name" id="reg__user__name" placeholder="Имя">
+                        <input type="text" name="reg__user__name" id="reg__user__name" placeholder="Имя*">
                     </div>
 
                     <div class="mb-3">
@@ -56,15 +56,15 @@ include ("./vendor/components/header.php");
                     </div>
 
                     <div class="mb-3">
-                        <input type="email" name="reg__user__email" id="reg__user__email" placeholder="Email">
+                        <input type="email" name="reg__user__email" id="reg__user__email" placeholder="Email*">
                     </div>
 
                     <div class="mb-3">
-                        <input type="phone" name="reg__user__phone" id="reg__user__phone" placeholder="Номер телефона">
+                        <input type="phone" name="reg__user__phone" id="reg__user__phone" placeholder="Номер телефона*">
                     </div>
 
                     <div class="mb-3">
-                        <input type="password" name="reg__user__password" id="reg__user__password" placeholder="Пароль"
+                        <input type="password" name="reg__user__password" id="reg__user__password" placeholder="Пароль*"
                             autocomplete="none">
                     </div>
 
