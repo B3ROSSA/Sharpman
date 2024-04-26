@@ -50,7 +50,7 @@ function backToTop() {
 }
 backToTop();
 
-// Выключение кнопки
+// Выключение кнопки в рассылке
 jQuery(document).ready(function () {
     if ($('#personalDataAgree').prop('checked') === false) {
         $("#subNewsLetter").prop("disabled", true);
