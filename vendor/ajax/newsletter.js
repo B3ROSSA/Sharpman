@@ -26,7 +26,7 @@ $("#subNewsLetter").on("click", function (e) {
                     $(".modal__success__newsletter")
                 );
                 myModal.toggle();
-                $("#user__email").html(data);
+                $("#modal__user__email").html(data);
             } else {
                 $("#errorMessage").html(
                     "<i class='fa-regular fa-face-angry'></i>" + data

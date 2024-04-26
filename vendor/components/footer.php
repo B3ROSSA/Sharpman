@@ -78,8 +78,8 @@
                 <i class="fa-solid fa-xmark" data-bs-dismiss="modal" aria-label="Close"></i>
             </div>
             <div class="modal-body">
-                <i class="fa-regular fa-circle-check me-2" style="color: #00ff00;"></i> Проверьте свою почту <span
-                    id="user__email" class="accent"></span>
+                <i class="fa-regular fa-face-smile me-2" style="color: #00ff00;"></i> Проверьте свою почту <span
+                    id="modal__user__email" class="accent"></span>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn modal__btn" data-bs-dismiss="modal">Закрыть</button>

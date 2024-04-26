@@ -366,6 +366,10 @@ form input:autofill {
     color: var(--accent-1);
 }
 
+.modal__btn:hover {
+    color: var(--accent-1);
+}
+
 /* ================ */
 /* Шапка */
 /* ================ */
