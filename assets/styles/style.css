@@ -291,6 +291,8 @@ form input::placeholder {
 
 form input[type='checkbox'] {
     border: 1px solid var(--accent-1) !important;
+    width: 15px;
+    height: 15px;
 }
 
 form label {
@@ -332,6 +334,18 @@ form input:autofill {
     color: var(--accent-2);
     letter-spacing: 3px;
     font-size: 14px;
+}
+
+.form__link {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-color: var(--accent-1);
+    transition: 0.3s ease all;
+}
+
+.form__link:hover {
+    color: var(--accent-1);
 }
 
 /* Модальные окна */
@@ -850,7 +864,8 @@ footer ul {
 /* ================================================================================================================ */
 
 .section__stocks,
-.section__barbers {
+.section__barbers,
+.section__auth {
     margin-top: 83px;
     padding: 10px 10px 100px 10px;
     position: relative;
@@ -914,6 +929,78 @@ footer ul {
 
 .barber__button .button__link {
     font-size: 18px;
+}
+
+/* ================================================================================================================ */
+/* ================= ================= ======= АВТОРИЗАЦИЯ/РЕГИСТРАЦИЯ ======= ================= ================= */
+/* ================================================================================================================ */
+
+.section__auth {
+    height: 100vh;
+    background-color: var(--black);
+}
+
+.forms__header__account {
+    min-width: 350px;
+}
+
+.form__togglers {
+    width: 350px;
+}
+
+.form__togglers a {
+    text-decoration: none;
+    color: var(--white);
+    position: relative;
+}
+
+.form__togglers a h2 {
+    font-size: 30px;
+}
+
+.form__auth__toggler::after {
+    display: block;
+    position: absolute;
+    right: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent-1);
+    content: "";
+    transition: width 0.3s ease-out;
+}
+
+.form__reg__toggler::after {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent-1);
+    content: "";
+    transition: width 0.3s ease-out;
+}
+
+.form__togglers a:hover:after,
+.form__togglers a:focus:after {
+    width: 100%;
+}
+
+.form__toggler__active::after {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 1px !important;
+    background-color: var(--accent-1) !important;
+    content: "" !important;
+}
+
+.form__account {
+    width: 350px;
+}
+
+.form__account input {
+    width: 100%;
 }
 
 /* ================ */
@@ -996,11 +1083,12 @@ footer ul {
     }
 
     .footer__header img {
-        max-width: 720px;
+        max-width: 500px;
     }
 
     .section__stocks,
-    .section__barbers {
+    .section__barbers,
+    .section__auth {
         padding: 100px 10px;
     }
 }
