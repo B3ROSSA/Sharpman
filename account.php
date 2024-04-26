@@ -34,13 +34,13 @@ include ("./vendor/components/header.php");
                     </div>
 
                     <div>
-                        <button type="submit" class="btn__form" id="btnAuth">Авторизоваться</button>
+                        <button type="submit" class="btn__form" id="btnAuth" disabled>Авторизоваться</button>
                     </div>
                 </form>
             </div>
             <!-- Регистрация -->
             <div class="col-12 d-flex justify-content-center ms-auto me-auto">
-                <form class="form__account" action="#" method="post" id="formReg">
+                <form class="form__account" action="#" method="post" id="formReg" style="display: none;">
 
                     <div class="mb-3">
                         <input type="text" name="reg__user__surname" id="reg__user__surname" placeholder="Фамилия">
@@ -75,14 +75,14 @@ include ("./vendor/components/header.php");
                     </div>
 
                     <div>
-                        <button type="submit" class="btn__form" id="btnReg">Зарегистрироваться</button>
+                        <button type="submit" class="btn__form" id="btnReg" disabled>Зарегистрироваться</button>
                     </div>
                 </form>
             </div>
             <!-- Восстановление пароля -->
             <div class="col-12 d-flex justify-content-center ms-auto me-auto">
                 <!-- Ввод email -->
-                <form class="form__account" action="#" method="post" id="formRestorePass__email">
+                <form class="form__account" action="#" method="post" id="formRestorePass__email" style="display: none;">
                     <div class="mb-3">
                         <input type="email" name="rp__user__email" id="rp__user__email" placeholder="Email">
                     </div>
@@ -93,23 +93,24 @@ include ("./vendor/components/header.php");
                     </div>
 
                     <div>
-                        <button type="submit" class="btn__form" id="btn__RestorePass">Восстановить
+                        <button type="submit" class="btn__form" id="btn__RestorePass" disabled>Восстановить
                             пароль</button>
                     </div>
                 </form>
                 <!-- Ввод кода -->
-                <form class="form__account" action="#" method="post" id="formRestorePass__code">
+                <form class="form__account" action="#" method="post" id="formRestorePass__code" style="display: none;">
                     <div class="mb-3">
                         <input type="text" name="rp__user__code" id="rp__user__code"
                             placeholder="Введите проверочный код">
                     </div>
 
                     <div>
-                        <button type="submit" class="btn__form" id="btn__SendCode">Отправить код</button>
+                        <button type="submit" class="btn__form" id="btn__SendCode" disabled>Отправить код</button>
                     </div>
                 </form>
                 <!-- Ввод нового пароля -->
-                <form class="form__account" action="#" method="post" id="formRestorePass__newPass">
+                <form class="form__account" action="#" method="post" id="formRestorePass__newPass"
+                    style="display: none;">
                     <div class="mb-3">
                         <input type="password" name="rp__user__newPass" id="rp__user__newPass"
                             placeholder="Введите новый пароль" autocomplete="none">
@@ -121,7 +122,7 @@ include ("./vendor/components/header.php");
                     </div>
 
                     <div>
-                        <button type="submit" class="btn__form" id="btn__SaveNewPass">Сохранить</button>
+                        <button type="submit" class="btn__form" id="btn__SaveNewPass" disabled>Сохранить</button>
                     </div>
                 </form>
             </div>

@@ -1,44 +1,11 @@
-
 jQuery(document).ready(function () {
     // Скрытие всех форм
-    let btnRegFlag1 = false;
-    let btnRegFlag2 = false;
     $('#formReg').hide();
     $('#formRestorePass__email').hide();
     $('#formRestorePass__code').hide();
     $('#formRestorePass__newPass').hide();
 
-    // Включение кнопок по чекбоксам //
-
-    // Регистрация
-    if ($('#reg__user__personalDataAgree').prop('checked') === false) {
-        $("#btnReg").prop("disabled", true);
-    }
-    $('#reg__user__personalDataAgree').on('change', function () {
-        if ($('#reg__user__personalDataAgree').prop('checked') === true) {
-            //$("#btnReg").prop("disabled", false);
-            btnRegFlag2 = true;
-        }
-        else {
-            btnRegFlag2 = false;
-            //$("#btnReg").prop("disabled", true);
-        }
-    });
-    
-    // Восстановление пароля
-    if ($('#user__restore__agree').prop('checked') === false) {
-        $("#btn__RestorePass").prop("disabled", true);
-    }
-    $('#user__restore__agree').on('change', function () {
-        if ($('#user__restore__agree').prop('checked') === true) {
-            $("#btn__RestorePass").prop("disabled", false);
-        }
-        else {
-            $("#btn__RestorePass").prop("disabled", true);
-        }
-    });
-
-    // Включение кнопок по заполнениям полей
+    // -- Включение кнопок -- //
 
     // Авторизация
     $("#btnAuth").prop('disabled', true);
@@ -48,33 +15,27 @@ jQuery(document).ready(function () {
 
     // Регистрация
     $("#btnReg").prop('disabled', true);
-    //$("#formReg").on('change input paste', 'input', function (e) {
-    //    if (!$("#reg__user__surname").val() && !$("#reg__user__name").val() && !$("#reg__user__email").val() && !$("#reg__user__phone").val() && !$("#reg__user__password").val()) {
-    //        btnRegFlag1 = true;
-    //    }
-    //    else {
-    //        btnRegFlag1 = false;
-    //    }
-    //});
-    $("#formReg").on('change', function () {
-        console.log('flag1: ' + btnRegFlag1);
-        console.log('flag2: ' + btnRegFlag2);
-        if ($("#reg__user__surname").val() || $("#reg__user__name").val() || $("#reg__user__email").val() || $("#reg__user__phone").val() || $("#reg__user__password").val()) {
-            btnRegFlag1 = false;
-        }
-        //if ($("#reg__user__surname").val() || !$("#reg__user__name").val()) {
-        //    btnRegFlag1 = true;
-        //}
-        else {
-            btnRegFlag1 = true;
-        }
-        if (btnRegFlag1 === true && btnRegFlag2 === true) {
-            $("#btnReg").prop("disabled", false);
-        }
-        else {
-            $("#btnReg").prop("disabled", true);
-        }
-    })
+    $("#formReg").on('change', 'input', function(e) {
+        $("#btnReg").prop('disabled', !$("#reg__user__surname").val() || !$("#reg__user__name").val() || !$("#reg__user__email").val() || $('#reg__user__personalDataAgree').prop('checked') === false);
+    });
+
+    // Восстановление пароля | Email
+    $("#btn__RestorePass").prop('disabled', true);
+    $("#formRestorePass__email").on('change', 'input', function(e) {
+        $("#btn__RestorePass").prop('disabled', !$("#rp__user__email").val() || $('#user__restore__agree').prop('checked') === false);
+    });
+
+    // Восстановление пароля | Code
+    $("#btn__SendCode").prop('disabled', true);
+    $("#formRestorePass__code").on('change', 'input', function(e) {
+        $("#btn__SendCode").prop('disabled', !$("#rp__user__code").val());
+    });
+
+    // Восстановление пароля | NewPass
+    $("#btn__SaveNewPass").prop('disabled', true);
+    $("#formRestorePass__newPass").on('change', 'input', function(e) {
+        $("#btn__SaveNewPass").prop('disabled', !$("#rp__user__newPass").val() || !$("#rp__user__newPass__repeat").val());
+    });
 })
 
 // Открытие регистрации
@@ -110,4 +71,3 @@ $('#btn__RestorePassword').on('click', function (e) {
     $('#formAuth').hide();
     $('#formRestorePass__email').fadeIn(500);
 });
-
