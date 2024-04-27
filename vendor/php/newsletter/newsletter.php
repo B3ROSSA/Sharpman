@@ -5,7 +5,7 @@ require_once ('../phpMailer/PHPMailer.php');
 require_once ('../phpMailer/SMTP.php');
 $email = $_POST['email'];
 $checkEmail = $link->query("SELECT * FROM `newsletter` WHERE `email` = '$email'");
-if ($checkEmail->num_rows > 0) {
+if ($checkEmail -> num_rows > 0) {
     $error = "Вы уже подписаны на рассылку!";
     echo json_encode($error);
 } else {

@@ -1,5 +1,8 @@
 <?php
 include ("./vendor/components/header.php");
+if(isset($_SESSION['user'])){
+    header('location: index.php');
+}
 ?>
 
 <section class="d-flex align-items-center section__auth">
@@ -16,6 +19,19 @@ include ("./vendor/components/header.php");
                 </div>
             </div>
         </div>
+
+        <!-- Ошибки -->
+        <div class="row" id="form__errors" style="display:none;">
+            <div class="col-12 d-flex justify-content-center ms-auto me-auto">
+                <div id="errorMessageForm" class="errorMessageForm d-flex gap-2 align-items-center mt-3"></div>
+            </div>
+        </div>
+        <!-- Успешные операции -->
+        <div class="row" id="form__success" style="display:none;">
+            <div class="col-12 d-flex justify-content-center ms-auto me-auto">
+                <div id="successMessageForm" class="successMessageForm d-flex gap-2 align-items-center mt-3"></div>
+            </div>
+        </div>
         <div class="row mt-4">
             <!-- Авторизация -->
             <div class="col-12 d-flex justify-content-center ms-auto me-auto">
@@ -26,7 +42,7 @@ include ("./vendor/components/header.php");
 
                     <div class="mb-3">
                         <input type="password" name="user__password" id="user__password" placeholder="Пароль"
-                            autocomplete="none">
+                            autocomplete="none" minlength="6" maxlength="32" pattern="[A-Za-z]{6,32}">
                     </div>
 
                     <div class="mb-3 text-center">
@@ -43,16 +59,18 @@ include ("./vendor/components/header.php");
                 <form class="form__account" action="#" method="post" id="formReg" style="display: none;">
 
                     <div class="mb-3">
-                        <input type="text" name="reg__user__surname" id="reg__user__surname" placeholder="Фамилия*">
+                        <input type="text" name="reg__user__surname" id="reg__user__surname" placeholder="Фамилия*"
+                            pattern="[А-Яа-яЁё]{2,}">
                     </div>
 
                     <div class="mb-3">
-                        <input type="text" name="reg__user__name" id="reg__user__name" placeholder="Имя*">
+                        <input type="text" name="reg__user__name" id="reg__user__name" placeholder="Имя*"
+                            pattern="[А-Яа-яЁё]{2,}">
                     </div>
 
                     <div class="mb-3">
                         <input type="text" name="reg__user__patronymic" id="reg__user__patronymic"
-                            placeholder="Отчество">
+                            placeholder="Отчество" pattern="[А-Яа-яЁё]{2,}">
                     </div>
 
                     <div class="mb-3">
@@ -65,7 +83,10 @@ include ("./vendor/components/header.php");
 
                     <div class="mb-3">
                         <input type="password" name="reg__user__password" id="reg__user__password" placeholder="Пароль*"
-                            autocomplete="none">
+                            autocomplete="none" minlength="6" maxlength="32" pattern="[A-Za-z]{6,32}">
+                        <div class="form-text">
+                            Пароль должен содержать от 6 до 32 латинских символов.
+                        </div>
                     </div>
 
                     <div class="mb-3 form-check">
@@ -142,6 +163,8 @@ include ("./vendor/components/header.php");
 include ("./vendor/components/footer.php");
 ?>
 <script src="./assets/scripts/script-account.js"></script>
+<script src="./vendor/ajax/userReg.js"></script>
+<script src="./vendor/ajax/userAuth.js"></script>
 <script>
     jQuery(document).ready(function () {
         $("#account").toggleClass('active');

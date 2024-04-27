@@ -1,4 +1,4 @@
-$("#subNewsLetter").on("click", function (e) {
+$("#form__mailing").on("submit", function (e) {
     e.preventDefault();
     let email = $("#email").val().trim();
     if (email == "") {

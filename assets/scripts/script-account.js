@@ -1,4 +1,6 @@
 jQuery(document).ready(function () {
+    // Маски ввода
+    $("#reg__user__phone").inputmask("+7 (999)-999-99-99");
     // Скрытие всех форм
     $('#formReg').hide();
     $('#formRestorePass__email').hide();
@@ -52,7 +54,7 @@ jQuery(document).ready(function () {
     });
 
     // Открытие авторизации
-    $('#form__auth__toggler').on('click', function (e) {
+    $('#form__auth__toggler').on('click', function openAuthForm (e) {
         e.preventDefault();
         $('#form__reg__toggler').removeClass('form__toggler__active');
         $('#form__auth__toggler').toggleClass('form__toggler__active');

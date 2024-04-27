@@ -1,6 +1,4 @@
-<?php
-include ('core.php');
-?>
+<?php include ('core.php'); ?>
 <!DOCTYPE html>
 <html lang="ru">
 
@@ -56,9 +54,21 @@ include ('core.php');
                         </ul>
                         <hr>
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 header__account">
-                            <li class="nav-item">
-                                <a class="nav-link" id="account" href="./account.php">Аккаунт</a>
-                            </li>
+                            <?php
+                            if (!isset($_SESSION['user'])):
+                                ?>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="account" href="./account.php">Аккаунт</a>
+                                </li>
+                                <?php
+                            else:
+                                ?>
+                                <li class="nav-item d-flex align-items-center gap-3">
+                                    <a class="nav-link" id="account" href="./profile.php"><?= $_SESSION['user']['name'] ?>
+                                        <?= $_SESSION['user']['surname'] ?></a>
+                                    <a href="./logout.php">Выход <i class="fa-solid fa-right-from-bracket"></i></a>
+                                </li>
+                            <?php endif; ?>
                         </ul>
                     </div>
                 </div>

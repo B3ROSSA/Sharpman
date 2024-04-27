@@ -98,6 +98,8 @@
 <script src="./assets/scripts/jquery-3.7.1.min.js"></script>
 <!-- WOW.js -->
 <script src="./assets/scripts/wow.min.js"></script>
+<!-- Маски ввода -->
+<script src="./assets/scripts/maskedinput.js"></script>
 <!-- Скрипты -->
 <script src="./assets/scripts/script.js"></script>
 <script src="./vendor/ajax/newsletter.js"></script>

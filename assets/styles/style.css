@@ -50,8 +50,8 @@ body {
 
 /* Кнопки */
 button,
-button:focus,
-button:focus-visible {
+button:focus:not(.btn__form),
+button:focus-visible:not(.btn__form) {
     border: none !important;
     box-shadow: none !important;
     outline: none !important;
@@ -334,6 +334,24 @@ form input:autofill {
     color: var(--accent-2);
     letter-spacing: 3px;
     font-size: 14px;
+}
+
+.errorMessageForm {
+    width: 350px;
+    color: var(--accent-2);
+    letter-spacing: 2px;
+    font-size: 14px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid;
+}
+
+.successMessageForm {
+    width: 350px;
+    color: green;
+    letter-spacing: 2px;
+    font-size: 14px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid green;
 }
 
 .form__link {
