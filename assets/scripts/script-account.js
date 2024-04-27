@@ -1,6 +1,7 @@
 jQuery(document).ready(function () {
     // Маски ввода
     $("#reg__user__phone").inputmask("+7 (999)-999-99-99");
+    $("#rp__user__code").inputmask("9999");
     // Скрытие всех форм
     $('#formReg').hide();
     $('#formRestorePass__email').hide();

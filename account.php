@@ -1,6 +1,6 @@
 <?php
 include ("./vendor/components/header.php");
-if(isset($_SESSION['user'])){
+if (isset($_SESSION['user'])) {
     header('location: index.php');
 }
 ?>
@@ -32,6 +32,7 @@ if(isset($_SESSION['user'])){
                 <div id="successMessageForm" class="successMessageForm d-flex gap-2 align-items-center mt-3"></div>
             </div>
         </div>
+
         <div class="row mt-4">
             <!-- Авторизация -->
             <div class="col-12 d-flex justify-content-center ms-auto me-auto">
@@ -42,7 +43,7 @@ if(isset($_SESSION['user'])){
 
                     <div class="mb-3">
                         <input type="password" name="user__password" id="user__password" placeholder="Пароль"
-                            autocomplete="none" minlength="6" maxlength="32" pattern="[A-Za-z]{6,32}">
+                            autocomplete="none" minlength="6" maxlength="32" pattern="[A-Za-z0-9]{6,32}">
                     </div>
 
                     <div class="mb-3 text-center">
@@ -83,7 +84,7 @@ if(isset($_SESSION['user'])){
 
                     <div class="mb-3">
                         <input type="password" name="reg__user__password" id="reg__user__password" placeholder="Пароль*"
-                            autocomplete="none" minlength="6" maxlength="32" pattern="[A-Za-z]{6,32}">
+                            autocomplete="none" minlength="6" maxlength="32" pattern="[A-Za-z0-9]{6,32}">
                         <div class="form-text">
                             Пароль должен содержать от 6 до 32 латинских символов.
                         </div>
@@ -132,14 +133,19 @@ if(isset($_SESSION['user'])){
                 <!-- Ввод нового пароля -->
                 <form class="form__account" action="#" method="post" id="formRestorePass__newPass"
                     style="display: none;">
+
                     <div class="mb-3">
                         <input type="password" name="rp__user__newPass" id="rp__user__newPass"
-                            placeholder="Введите новый пароль" autocomplete="none">
+                            placeholder="Введите новый пароль" autocomplete="none" pattern="[A-Za-z0-9]{6,32}">
                     </div>
 
                     <div class="mb-3">
                         <input type="password" name="rp__user__newPass__repeat" id="rp__user__newPass__repeat"
-                            placeholder="Повторите новый пароль" autocomplete="none">
+                            placeholder="Повторите новый пароль" autocomplete="none" pattern="[A-Za-z0-9]{6,32}">
+                    </div>
+
+                    <div class="mb-3 form-text">
+                        Пароль должен содержать от 6 до 32 латинских символов.
                     </div>
 
                     <div>
@@ -165,6 +171,9 @@ include ("./vendor/components/footer.php");
 <script src="./assets/scripts/script-account.js"></script>
 <script src="./vendor/ajax/userReg.js"></script>
 <script src="./vendor/ajax/userAuth.js"></script>
+<script src="./vendor/ajax/userSendRestoreCode.js"></script>
+<script src="./vendor/ajax/userCheckRestoreCode.js"></script>
+<script src="./vendor/ajax/userRestorePassword.js"></script>
 <script>
     jQuery(document).ready(function () {
         $("#account").toggleClass('active');
