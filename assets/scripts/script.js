@@ -1,6 +1,19 @@
 jQuery(document).ready(function () {
     //Инициализация WOW
     new WOW().init();
+    // Адаптив шапки
+    if (jQuery(window).width() > 992) {
+        $('#header__container').attr('class', 'container');
+    } else {
+        $('#header__container').attr('class', 'container-fluid');
+    }
+    $(window).resize(function () {
+        if ($(window).width() < "992") {
+            $('#header__container').attr('class', 'container-fluid');
+        } else {
+            $('#header__container').attr('class', 'container');
+        }
+    });
     // Анимация иконки бургера
     if (jQuery(window).width() < 992) {
         var navMain = $(".navbar-collapse"); 

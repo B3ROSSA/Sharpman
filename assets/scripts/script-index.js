@@ -3,7 +3,6 @@ const header = $("header");
 const headerHeight = $("header").height();
 jQuery(document).ready(function () {
     if (jQuery(window).width() > 992) {
-        $('#header__container').attr('class', 'container');
         if ($(document).scrollTop() > headerHeight) {
                 header.css("background-color", "#111111");
             } else {
@@ -17,15 +16,12 @@ jQuery(document).ready(function () {
             }
         });
     } else {
-        $('#header__container').attr('class', 'container-fluid');
         header.css("background-color", "#111111");
     }
     $(window).resize(function () {
         if ($(window).width() < "992") {
-            $('#header__container').attr('class', 'container-fluid');
             header.css("background-color", "#111111");
         } else {
-            $('#header__container').attr('class', 'container');
             header.css("background-color", "transparent");
         }
     });

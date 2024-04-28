@@ -63,10 +63,32 @@
                                 <?php
                             else:
                                 ?>
-                                <li class="nav-item d-flex align-items-center gap-3">
-                                    <a class="nav-link" id="account" href="./profile.php"><?= $_SESSION['user']['name'] ?>
+                                <li class="nav-item d-none align-items-center gap-3 d-lg-flex">
+                                    <div class="dropdown">
+                                        <a class="nav-link" id="account" href="#" role="button" data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                            <?= $_SESSION['user']['name'] ?>     <?= $_SESSION['user']['surname'] ?>
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu-lg-end">
+                                            <li id="dropdown__account"><a class="dropdown-item btn__form"
+                                                    href="./profile.php">Личный кабинет</a>
+                                            </li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item btn__form" href="./logout.php">Выход</a></li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="nav-item d-flex align-items-center gap-3 d-lg-none" id="dropdown__account">
+                                    <a class="nav-link" id="dropdown__account"
+                                        href="./profile.php"><?= $_SESSION['user']['name'] ?>
                                         <?= $_SESSION['user']['surname'] ?></a>
-                                    <a href="./logout.php">Выход <i class="fa-solid fa-right-from-bracket"></i></a>
+                                </li>
+                                <li class="nav-item d-flex justify-content-center mt-3 gap-3 d-lg-none">
+                                    <a class="nav-link logout" href="./logout.php">Выход <i
+                                            class="fa-solid fa-right-from-bracket"></i>
+                                    </a>
                                 </li>
                             <?php endif; ?>
                         </ul>

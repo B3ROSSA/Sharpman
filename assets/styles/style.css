@@ -173,6 +173,11 @@ button:hover:disabled {
     content: "";
 }
 
+.logout {
+    font-size: 18px !important;
+    letter-spacing: 2px !important;
+}
+
 /* Списки */
 ul,
 ol {
@@ -399,6 +404,7 @@ header {
     z-index: 50;
     background-color: var(--black);
     transition: 0.3s ease all;
+    border-bottom: 2px solid var(--accent-1);
 }
 
 header .container-fluid {
@@ -430,6 +436,42 @@ header .nav-link {
 
 .header__navbar {
     gap: 30px;
+}
+
+/* Дропдаун */
+.dropdown-menu {
+    background-color: var(--black);
+    border: 1px solid var(--accent-1);
+    border-radius: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.dropdown-divider {
+    height: 1px;
+    margin: 0 !important;
+    border: none;
+}
+
+.dropdown-item {
+    color: var(--white);
+}
+
+.dropdown-item:hover {
+    background-color: transparent;
+}
+
+.dropdown-menu li .btn__form {
+    font-size: 16px !important;
+    border: none !important;
+}
+
+.dropdown__active {
+    background-color: var(--accent-1);
+}
+
+.dropdown__active a {
+    color: var(--black);
 }
 
 /* ================ */
@@ -887,7 +929,8 @@ footer ul {
 
 .section__stocks,
 .section__barbers,
-.section__auth {
+.section__auth,
+.section__profile {
     margin-top: 83px;
     padding: 10px 10px 100px 10px;
     position: relative;
@@ -1025,6 +1068,79 @@ footer ul {
     width: 100%;
 }
 
+/* ================================================================================================================ */
+/* ================= ================= ========= ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ ========= ================= ================= */
+/* ================================================================================================================ */
+.section__profile {
+    background-color: var(--black);
+}
+
+.form__user__avatar {
+    max-width: 200px;
+}
+
+.user__avatar__img {
+    border: 1px solid var(--accent-1);
+    cursor: pointer;
+    max-width: 200px;
+    max-height: 200px;
+    min-height: 200px;
+    min-width: 200px;
+    object-fit: cover;
+    object-position: center
+}
+
+#user__avatar__upload,
+#saveAvatar {
+    display: none;
+}
+
+.user__full__name h2 {
+    color: var(--white);
+    letter-spacing: 1px;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-1);
+    text-underline-offset: 5px;
+    text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
+    line-height: normal;
+}
+
+.user__info {
+    color: var(--white);
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.user__info span {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-1);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    line-height: normal;
+}
+
+.user__change__form {
+    width: 300px;
+    display: none;
+}
+
+.user__change__form input {
+    width: 300px;
+}
+
+.btnChangeInfo {
+    color: var(--accent-1);
+    font-size: 18px;
+    transition: 0.3s ease all;
+    transform: rotate(45deg);
+}
+
+.btnChangeInfo:hover,
+.change__active {
+    color: var(--accent-2);
+    transform: none;
+}
+
 /* ================ */
 /* Медиа-запросы */
 /* ================ */
@@ -1110,7 +1226,8 @@ footer ul {
 
     .section__stocks,
     .section__barbers,
-    .section__auth {
+    .section__auth,
+    .section__profile {
         padding: 100px 10px;
     }
 }
@@ -1122,6 +1239,10 @@ footer ul {
 }
 
 @media (min-width: 992px) {
+    header {
+        border-bottom: none;
+    }
+
     .button__link {
         font-size: 24px;
     }
