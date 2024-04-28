@@ -30,4 +30,15 @@ jQuery(document).ready(function () {
     $("#form__change__phone").on('change input paste', 'input', function(e) {
         $("#btnSaveNewPhone").prop('disabled', !$("#user__new__phone").val());
     });
+
+    // Password
+    $('#btnChangePass').on('click', function (e) {
+        e.preventDefault();
+        $('#btnChangePass').toggleClass('change__active');
+        $('#form__change__password').slideToggle(300);
+    });
+    $("#btnSaveNewPassword").prop('disabled', true);
+    $("#form__change__password").on('change input paste', 'input', function(e) {
+        $("#btnSaveNewPassword").prop('disabled', !$("#user__change__old__pass").val() || !$("#user__change__new__pass").val());
+    });
 });

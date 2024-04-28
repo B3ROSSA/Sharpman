@@ -10,7 +10,7 @@ if (!isset($_SESSION['user'])) {
 
         <!-- Ошибки -->
 
-        <div class="row" id="form__errors" style="display:none;">
+        <div class="row mb-3" id="form__errors" style="display:none;">
             <div class="col-12 d-flex justify-content-center ms-auto me-auto">
                 <div id="errorMessageForm"
                     class="errorMessageForm d-flex gap-2 justify-content-center align-items-center mt-3"></div>
@@ -25,9 +25,16 @@ if (!isset($_SESSION['user'])) {
             </div>
         </div>
 
+        <div class="row wow fadeInDown">
+            <div class="section__title__block">
+                <h2 class="section__title">Личный кабинет</h2>
+            </div>
+        </div>
+
         <!-- Данные пользователя -->
         <?php
-        $userData = $link->query("SELECT * FROM `users` WHERE `id` = '{$_SESSION['user']['id']}'");
+        $userData = $link->query("SELECT `user_statuses`.*, `users`.* FROM `users` 
+	        LEFT JOIN `user_statuses` ON `users`.`user_status` = `user_statuses`.`id` WHERE `users`.`id` = '{$_SESSION['user']['id']}'");
         $user = mysqli_fetch_assoc($userData);
         ?>
         <div class="row">
@@ -54,9 +61,16 @@ if (!isset($_SESSION['user'])) {
                         <?= $user['patronymic'] ?>
                     </h2>
                 </div>
+                <!-- Статус -->
+                <div class="user__profile__data mb-3">
+                    <p class="user__info d-flex align-items-center gap-3 flex-wrap"><span>Статус:
+                        </span><?= $user['user__status__name'] ?>
+                    </p>
+                </div>
                 <!-- Email -->
                 <div class="user__profile__data mb-3">
-                    <p class="user__info d-flex align-items-center gap-3"><span>Email: </span><?= $user['email'] ?>
+                    <p class="user__info d-flex align-items-center gap-3 flex-wrap"><span>Email:
+                        </span><?= $user['email'] ?>
                         <a class="btnChangeInfo" href="#" id="btnChangeEmail"><i class="fa-solid fa-pencil"></i></a>
                     </p>
                     <form action="#" method="post" class="user__change__form" id="form__change__email">
@@ -71,7 +85,7 @@ if (!isset($_SESSION['user'])) {
                 </div>
                 <!-- Phone -->
                 <div class="user__profile__data mb-3">
-                    <p class="user__info d-flex align-items-center gap-3"><span>Номер телефона:
+                    <p class="user__info d-flex align-items-center gap-3 flex-wrap"><span>Номер телефона:
                         </span><?= $user['phone'] ?>
                         <a class="btnChangeInfo" href="#" id="btnChangePhone"><i class="fa-solid fa-pencil"></i></a>
                     </p>
@@ -88,15 +102,24 @@ if (!isset($_SESSION['user'])) {
                 <!-- Password -->
                 <div class="user__profile__data mb-3">
                     <p class="user__info d-flex align-items-center gap-3"><span>Изменить пароль</span>
-                        <a class="btnChangeInfo" href="#" id="btnChangePhone"><i class="fa-solid fa-pencil"></i></a>
+                        <a class="btnChangeInfo" href="#" id="btnChangePass"><i class="fa-solid fa-pencil"></i></a>
                     </p>
-                    <form action="#" method="post" class="user__change__form" id="form__change__phone">
+                    <form action="#" method="post" class="user__change__form" id="form__change__password">
                         <div class="mb-3">
-                            <input type="phone" id="user__new__phone" name="user__new__phone"
-                                placeholder="Введите новый телефон">
+                            <input type="password" name="user__change__old__pass" id="user__change__old__pass"
+                                placeholder="Введите старый пароль" autocomplete="none" pattern="[A-Za-z0-9]{6,32}">
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="password" name="user__change__new__pass" id="user__change__new__pass"
+                                placeholder="Введите новый пароль" autocomplete="none" pattern="[A-Za-z0-9]{6,32}">
+                        </div>
+
+                        <div class="mb-3 form-text">
+                            Пароль должен содержать от 6 до 32 латинских символов.
                         </div>
                         <div>
-                            <button class="btn__form" id="btnSaveNewPhone">Сохранить</button>
+                            <button class="btn__form" id="btnSaveNewPassword" disabled>Сохранить</button>
                         </div>
                     </form>
                 </div>
@@ -112,6 +135,7 @@ include ("./vendor/components/footer.php");
 <script src="./vendor/ajax/userChangeAvatar.js"></script>
 <script src="./vendor/ajax/userChangeEmail.js"></script>
 <script src="./vendor/ajax/userChangePhone.js"></script>
+<script src="./vendor/ajax/userChangePassword.js"></script>
 <script>
     jQuery(document).ready(function () {
         $("#account").toggleClass('active');
