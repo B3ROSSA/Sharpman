@@ -12,7 +12,7 @@ jQuery(document).ready(function () {
     $('#btnChangeEmail').on('click', function (e) {
         e.preventDefault();
         $('#btnChangeEmail').toggleClass('change__active');
-        $('#form__change__email').slideToggle(300);
+        $('#form__change__email').fadeToggle(300);
     });
     $("#btnSaveNewEmail").prop('disabled', true);
     $("#form__change__email").on('change input paste', 'input', function(e) {
@@ -23,7 +23,7 @@ jQuery(document).ready(function () {
     $('#btnChangePhone').on('click', function (e) {
         e.preventDefault();
         $('#btnChangePhone').toggleClass('change__active');
-        $('#form__change__phone').slideToggle(300);
+        $('#form__change__phone').fadeToggle(300);
     });
     $("#user__new__phone").inputmask("+7 (999)-999-99-99");
     $("#btnSaveNewPhone").prop('disabled', true);
@@ -35,7 +35,7 @@ jQuery(document).ready(function () {
     $('#btnChangePass').on('click', function (e) {
         e.preventDefault();
         $('#btnChangePass').toggleClass('change__active');
-        $('#form__change__password').slideToggle(300);
+        $('#form__change__password').fadeToggle(300);
     });
     $("#btnSaveNewPassword").prop('disabled', true);
     $("#form__change__password").on('change input paste', 'input', function(e) {

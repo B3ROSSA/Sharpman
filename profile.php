@@ -39,7 +39,7 @@ if (!isset($_SESSION['user'])) {
         ?>
         <div class="row">
             <!-- Аватарка пользователя -->
-            <div class="col-12 col-lg-2 d-flex justify-content-center justify-content-lg-start">
+            <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-end">
                 <form class="form__user__avatar" id="form__user__avatar" method="post" action="#"
                     enctype="multipart/form-data">
                     <div class="mb-3">
@@ -49,79 +49,88 @@ if (!isset($_SESSION['user'])) {
                         </label>
                         <input type="file" id="user__avatar__upload" name="user__avatar__upload">
                     </div>
-                    <div id="saveAvatar">
+                    <div class="mb-3" id="saveAvatar">
                         <button class="btn__form" id="btnSaveAvatar">Сохранить</button>
                     </div>
                 </form>
             </div>
             <!-- Данные пользователя -->
-            <div class="col-12 col-lg-10">
-                <div class="user__full__name mb-3">
+            <div class="col-12 col-lg-9">
+                <!-- ФИО -->
+                <div class="user__full__name mb-3 d-flex align-items-center flex-column flex-lg-row gap-lg-3">
                     <h2 class="text-center text-lg-start"><?= $user['surname'] ?> <?= $user['name'] ?>
                         <?= $user['patronymic'] ?>
                     </h2>
+                    <span><?= $user['user__status__name'] ?></span>
                 </div>
-                <!-- Статус -->
-                <div class="user__profile__data mb-3">
-                    <p class="user__info d-flex align-items-center gap-3 flex-wrap"><span>Статус:
-                        </span><?= $user['user__status__name'] ?>
-                    </p>
-                </div>
-                <!-- Email -->
-                <div class="user__profile__data mb-3">
-                    <p class="user__info d-flex align-items-center gap-3 flex-wrap"><span>Email:
-                        </span><?= $user['email'] ?>
-                        <a class="btnChangeInfo" href="#" id="btnChangeEmail"><i class="fa-solid fa-pencil"></i></a>
-                    </p>
-                    <form action="#" method="post" class="user__change__form" id="form__change__email">
-                        <div class="mb-3">
-                            <input type="email" name="user__new__email" id="user__new__email"
-                                placeholder="Введите новый Email">
+                <div class="col d-flex gap-2 flex-column align-items-center gap-lg-0">
+                    <!-- Email -->
+                    <div class="user__profile__data mb-3">
+                        <div class="user__info d-flex flex-column align-items-center gap-3 flex-wrap m-0 flex-lg-row">
+                            <div class="user__info__title">Email:</div>
+                            <div class="user__info d-flex align-items-center gap-2">
+                                <?= $user['email'] ?>
+                                <a class="btnChangeInfo" href="#" id="btnChangeEmail"><i
+                                        class="fa-solid fa-pencil"></i></a>
+                            </div>
                         </div>
-                        <div class="">
-                            <button class="btn__form" id="btnSaveNewEmail" disabled>Сохранить</button>
+                        <form action="#" method="post" class="user__change__form mt-2" id="form__change__email">
+                            <div class="mb-3">
+                                <input type="email" name="user__new__email" id="user__new__email"
+                                    placeholder="Введите новый Email">
+                            </div>
+                            <div>
+                                <button class="btn__form" id="btnSaveNewEmail" disabled>Сохранить</button>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Phone -->
+                    <div class="user__profile__data mb-3">
+                        <div class="user__info d-flex flex-column align-items-center gap-3 flex-wrap m-0 flex-lg-row">
+                            <div class="user__info__title">Номер телефона:</div>
+                            <div class="user__info d-flex align-items-center gap-2">
+                                <?= $user['phone'] ?>
+                                <a class="btnChangeInfo" href="#" id="btnChangePhone"><i
+                                        class="fa-solid fa-pencil"></i></a>
+                            </div>
                         </div>
-                    </form>
-                </div>
-                <!-- Phone -->
-                <div class="user__profile__data mb-3">
-                    <p class="user__info d-flex align-items-center gap-3 flex-wrap"><span>Номер телефона:
-                        </span><?= $user['phone'] ?>
-                        <a class="btnChangeInfo" href="#" id="btnChangePhone"><i class="fa-solid fa-pencil"></i></a>
-                    </p>
-                    <form action="#" method="post" class="user__change__form" id="form__change__phone">
-                        <div class="mb-3">
-                            <input type="phone" id="user__new__phone" name="user__new__phone"
-                                placeholder="Введите новый телефон">
+                        <form action="#" method="post" class="user__change__form mt-2" id="form__change__phone">
+                            <div class="mb-3">
+                                <input type="phone" id="user__new__phone" name="user__new__phone"
+                                    placeholder="Введите новый телефон">
+                            </div>
+                            <div>
+                                <button class="btn__form" id="btnSaveNewPhone">Сохранить</button>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Password -->
+                    <div class="user__profile__data mb-3">
+                        <div
+                            class="user__info d-flex justify-content-center justify-content-lg-start align-items-center gap-3 flex-wrap m-0">
+                            <div class="user__info__title">Изменить пароль</div>
+                            <div class="user__info d-flex align-items-center gap-2">
+                                <a class="btnChangeInfo" href="#" id="btnChangePass"><i
+                                        class="fa-solid fa-pencil"></i></a>
+                            </div>
                         </div>
-                        <div>
-                            <button class="btn__form" id="btnSaveNewPhone">Сохранить</button>
-                        </div>
-                    </form>
-                </div>
-                <!-- Password -->
-                <div class="user__profile__data mb-3">
-                    <p class="user__info d-flex align-items-center gap-3"><span>Изменить пароль</span>
-                        <a class="btnChangeInfo" href="#" id="btnChangePass"><i class="fa-solid fa-pencil"></i></a>
-                    </p>
-                    <form action="#" method="post" class="user__change__form" id="form__change__password">
-                        <div class="mb-3">
-                            <input type="password" name="user__change__old__pass" id="user__change__old__pass"
-                                placeholder="Введите старый пароль" autocomplete="none" pattern="[A-Za-z0-9]{6,32}">
-                        </div>
-
-                        <div class="mb-3">
-                            <input type="password" name="user__change__new__pass" id="user__change__new__pass"
-                                placeholder="Введите новый пароль" autocomplete="none" pattern="[A-Za-z0-9]{6,32}">
-                        </div>
-
-                        <div class="mb-3 form-text">
-                            Пароль должен содержать от 6 до 32 латинских символов.
-                        </div>
-                        <div>
-                            <button class="btn__form" id="btnSaveNewPassword" disabled>Сохранить</button>
-                        </div>
-                    </form>
+                        <form action="#" method="post" class="user__change__form mt-2" id="form__change__password">
+                            <div class="mb-3">
+                                <input type="password" name="user__change__old__pass" id="user__change__old__pass"
+                                    placeholder="Введите старый пароль" autocomplete="none" pattern="[A-Za-z0-9]{6,32}">
+                            </div>
+                            <div class="mb-3">
+                                <input type="password" name="user__change__new__pass" id="user__change__new__pass"
+                                    placeholder="Введите новый пароль" autocomplete="none" pattern="[A-Za-z0-9]{6,32}">
+                            </div>
+                            <div class="mb-3 form-text">
+                                Пароль должен содержать от 6 до 32 латинских символов.
+                            </div>
+                            <div>
+                                <button class="btn__form" id="btnSaveNewPassword" disabled>Сохранить</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>

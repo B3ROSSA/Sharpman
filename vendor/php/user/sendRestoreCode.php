@@ -24,7 +24,7 @@ if ($checkEmail->num_rows == 0) {
     $mail->From = 'thesharpman@mail.ru';
     $mail->FromName = 'The Sharpman - Барбершоп';
     $mail->Subject = 'Восстановление пароля от личного кабинета';
-    $mail->Body = $_SESSION['restore_code'] . ' - код для восстановления пароля от личного кабинета!';
+    $mail->Body = '<b>' . $_SESSION['restore_code'] . '</b> - код для восстановления пароля от личного кабинета!';
     $mail->CharSet = 'UTF-8';
     $mail->AddAddress("{$_POST['rp__user__email']}");
     $mail->SMTPDebug = 0;

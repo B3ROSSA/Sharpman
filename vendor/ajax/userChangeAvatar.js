@@ -17,7 +17,9 @@ $("#form__user__avatar").on("submit", function (e) {
                 $("#saveAvatar").fadeOut(300);
                 $("#successMessageForm").html("<i class='fa-regular fa-face-smile'></i>" + data);
                 $("#form__success").slideToggle(300);
+                
                 setTimeout(function () {
+                    //$("#form__success").fadeOut(300);
                     $("#form__success").slideToggle(300);
                 }, 5000);
             } else {
