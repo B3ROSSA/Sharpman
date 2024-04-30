@@ -1177,6 +1177,7 @@ footer ul {
     text-decoration: underline;
     text-decoration-color: var(--accent-1);
     text-underline-offset: 5px;
+    margin: 0;
 }
 
 /* Админ-таблицы */
@@ -1199,6 +1200,7 @@ table th {
     align-items: center;
     justify-content: center;
     text-decoration: none;
+    transition: 0.3s ease all;
 }
 
 .table-hover>tbody>tr {
@@ -1222,6 +1224,11 @@ table th {
     font-size: 22px;
 }
 
+.admin__table td img {
+    max-width: 200px;
+    border: 1px solid var(--accent-1);
+}
+
 .admin__form {
     padding: 10px;
     border: 1px solid var(--accent-1);
@@ -1229,6 +1236,12 @@ table th {
 
 .admin__form input {
     width: 300px;
+}
+
+.admin__form textarea {
+    width: 300px;
+    height: 100px;
+    padding: 5px;
 }
 
 .admin__form select {
@@ -1246,6 +1259,14 @@ table th {
 
 .admin__form h3 {
     font-size: 20px !important;
+}
+
+.btnToggleBlock {
+    padding: 0;
+    text-decoration: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+    color: var(--white);
 }
 
 /* ================ */
