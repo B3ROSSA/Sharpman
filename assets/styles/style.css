@@ -278,7 +278,8 @@ form h2 {
     margin-bottom: 20px;
 }
 
-form input {
+form input,
+form select {
     background-color: transparent !important;
     border: none !important;
     border-bottom: 1px solid var(--accent-1) !important;
@@ -1073,6 +1074,7 @@ footer ul {
 /* ================================================================================================================ */
 /* ================= ================= ========= ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ ========= ================= ================= */
 /* ================================================================================================================ */
+
 .section__profile {
     background-color: var(--black);
 }
@@ -1158,6 +1160,87 @@ footer ul {
 
 .user__profile__data {
     width: 300px;
+}
+
+/* ================================================================================================================ */
+/* ================= ================= ============= АДМИН-ПАНЕЛЬ ============= ================= ================= */
+/* ================================================================================================================ */
+
+.admin__block__title {
+    color: var(--white);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-1);
+    text-underline-offset: 5px;
+}
+
+/* Админ-таблицы */
+table td,
+table th {
+    border: none;
+}
+
+.admin__table tr {
+    border-bottom: 1px solid var(--accent-1);
+}
+
+.admin__table__btn {
+    float: right;
+    /*margin-left: 15px;*/
+    background-color: transparent;
+    color: var(--accent-1);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.table-hover>tbody>tr {
+    color: var(--white);
+    transition: 0.3s ease all;
+    font-size: 18px;
+}
+
+.table-hover>tbody>tr:hover {
+    background-color: var(--accent-1) !important;
+    color: var(--black) !important;
+}
+
+.table-hover>tbody>tr:hover .admin__table__btn {
+    background-color: transparent;
+    color: var(--black);
+}
+
+.admin__table thead {
+    color: var(--accent-1);
+    font-size: 22px;
+}
+
+.admin__form {
+    padding: 10px;
+    border: 1px solid var(--accent-1);
+}
+
+.admin__form input {
+    width: 300px;
+}
+
+.admin__form select {
+    width: 200px;
+}
+
+.admin__form select option {
+    color: var(--white);
+    background: var(--black);
+}
+
+.admin__form #service__price {
+    width: 100px;
+}
+
+.admin__form h3 {
+    font-size: 20px !important;
 }
 
 /* ================ */
