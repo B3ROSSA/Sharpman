@@ -39,7 +39,7 @@ if (!isset($_SESSION['user'])) {
         ?>
         <div class="row">
             <!-- Аватарка пользователя -->
-            <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-end">
+            <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-end wow fadeInDown">
                 <form class="form__user__avatar" id="form__user__avatar" method="post" action="#"
                     enctype="multipart/form-data">
                     <div class="mb-3">
@@ -57,7 +57,7 @@ if (!isset($_SESSION['user'])) {
             <!-- Данные пользователя -->
             <div class="col-12 col-lg-9">
                 <!-- ФИО -->
-                <div class="user__full__name mb-3 d-flex align-items-center flex-column flex-lg-row gap-lg-3">
+                <div class="user__full__name mb-3 d-flex align-items-center flex-column flex-lg-row gap-lg-3 wow fadeInDown">
                     <h2 class="text-center text-lg-start"><?= $user['surname'] ?> <?= $user['name'] ?>
                         <?= $user['patronymic'] ?>
                     </h2>
@@ -65,7 +65,7 @@ if (!isset($_SESSION['user'])) {
                 </div>
                 <div class="col d-flex gap-2 flex-column align-items-center gap-lg-0">
                     <!-- Email -->
-                    <div class="user__profile__data mb-3">
+                    <div class="user__profile__data mb-3 wow fadeInDown">
                         <div class="user__info d-flex flex-column align-items-center gap-3 flex-wrap m-0 flex-lg-row">
                             <div class="user__info__title">Email:</div>
                             <div class="user__info d-flex align-items-center gap-2">
@@ -85,7 +85,7 @@ if (!isset($_SESSION['user'])) {
                         </form>
                     </div>
                     <!-- Phone -->
-                    <div class="user__profile__data mb-3">
+                    <div class="user__profile__data mb-3 wow fadeInDown">
                         <div class="user__info d-flex flex-column align-items-center gap-3 flex-wrap m-0 flex-lg-row">
                             <div class="user__info__title">Номер телефона:</div>
                             <div class="user__info d-flex align-items-center gap-2">
@@ -105,7 +105,7 @@ if (!isset($_SESSION['user'])) {
                         </form>
                     </div>
                     <!-- Password -->
-                    <div class="user__profile__data mb-3">
+                    <div class="user__profile__data mb-3 wow fadeInDown">
                         <div
                             class="user__info d-flex justify-content-center justify-content-lg-start align-items-center gap-3 flex-wrap m-0">
                             <div class="user__info__title">Изменить пароль</div>

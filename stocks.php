@@ -30,66 +30,26 @@ include ("./vendor/components/header.php");
         </div>
         <!-- Акции -->
         <div class="row stocks">
-
-            <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock wow fadeInLeft">
-                <div class="stock__img">
-                    <img src="./assets/img/stocks/sertificate.png" alt="sertificate">
-                </div>
-                <div class="stock__body mt-3">
-                    <div class="text-center text-md-start stock__title">
-                        <h3>Подарочный сертификат</h3>
+            <?php
+            $stocks = $link->query("SELECT * FROM `stocks`");
+            foreach ($stocks as $key => $value): ?>
+                <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock wow fadeInLeft">
+                    <div class="stock__img">
+                        <img src="./assets/img/stocks/<?= $value['stock_img'] ?>" alt="stock">
                     </div>
-                    <div class=" text-center text-md-start stock__description">
-                        <p>
-                            Бессрочные подарочные сертификаты, номинал которых можно потратить на услуги. Сертификаты
-                            можно приобрести у менеджера в нашем барбершопе. Важно: скидки и акции не суммируются, при
-                            оплате сертификатом скидки не действуют.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <hr class="hr__dividing wow fadeInLeft">
-
-            <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock wow fadeInLeft">
-                <div class="stock__img">
-                    <img src="./assets/img/stocks/tickets.png" alt="tickets">
-                </div>
-                <div class="stock__body mt-3">
-                    <div class="text-center text-md-start stock__title">
-                        <h3>Абонементы на услуги</h3>
-                    </div>
-                    <div class=" text-center text-md-start stock__description">
-                        <p>
-                            Бессрочные абонементы на определенные услуги и определённое количество посещений, которые
-                            действуют только в филиале продажи и помогают сэкономить денежные средства.
-                        </p>
+                    <div class="stock__body mt-3">
+                        <div class="text-center text-md-start stock__title">
+                            <h3><?= $value['stock_title'] ?></h3>
+                        </div>
+                        <div class=" text-center text-md-start stock__description">
+                            <p>
+                                <?= $value['stock_description'] ?>
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <hr class="hr__dividing wow fadeInLeft">
-
-            <div class="col-12 d-flex flex-column align-items-center flex-md-row gap-md-3 mt-3 stock wow fadeInLeft">
-                <div class="stock__img">
-                    <img src="./assets/img/stocks/add__friends.png" alt="friends">
-                </div>
-                <div class="stock__body mt-3">
-                    <div class="text-center text-md-start stock__title">
-                        <h3>Приведи друга</h3>
-                    </div>
-                    <div class=" text-center text-md-start stock__description">
-                        <p>
-                            Вместе - выгоднее! :) Приводите к нам друга, который ранее не был у нас, и получайте
-                            бесплатную стрижку. Важно: скидки и акции не суммируются, друг должен быть в филиале впервые
-                            и визиты на обе стрижки должны быть в один день.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <hr class="hr__dividing wow fadeInLeft">
-
+                <hr class="hr__dividing wow fadeInLeft">
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
