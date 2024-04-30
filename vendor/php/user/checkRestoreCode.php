@@ -6,7 +6,7 @@ if ($userCode == $_SESSION['restore_code']) {
     echo json_encode($success);
     unset($_SESSION['restore_code']);
 } else {
-    $error = "Неправильный код! Попробуйте ещё раз!";
+    $error = "Неверный код!";
     echo json_encode($error);
 }
 ?>

@@ -6,21 +6,26 @@ $("#formRestorePass__code").on("submit", function (e) {
         cache: false,
         data: $('#formRestorePass__code').serialize(),
         dataType: "html",
+        beforeSend: function () {
+            $('body,html').animate({scrollTop: 0}, 500);
+            $("#btn__SendCode").prop("disabled", true);
+        },
         success: function (data) {
             data = JSON.parse(data);
-            if (data.indexOf("Неправильный код! Попробуйте ещё раз!")) {
+            if (data.indexOf("Неверный код!")) {
+                $("#form__errors").hide();
                 $("#successMessageForm").html("<i class='fa-regular fa-face-smile'></i>" + data);
-                $("#form__success").fadeIn(300);
+                $("#form__success").fadeToggle(300);
                 setTimeout(function () {
-                    $("#form__success").fadeOut(300);
+                    $("#form__success").fadeToggle(300);
                 }, 5000);
                 $("#formRestorePass__code").hide();
                 $("#formRestorePass__newPass").fadeIn(300);
             } else {
                 $("#errorMessageForm").html("<i class='fa-regular fa-face-angry'></i>" + data);
-                $("#form__errors").fadeIn(300);
+                $("#form__errors").fadeToggle(300);
                 setTimeout(function () {
-                    $("#form__errors").fadeOut(300);
+                    $("#form__errors").fadeToggle(300);
                 }, 5000);
             }
         },

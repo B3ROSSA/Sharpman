@@ -23,13 +23,13 @@ if (isset($_SESSION['user'])) {
         <!-- Ошибки -->
         <div class="row" id="form__errors" style="display:none;">
             <div class="col-12 d-flex justify-content-center ms-auto me-auto">
-                <div id="errorMessageForm" class="errorMessageForm d-flex gap-2 align-items-center mt-3"></div>
+                <div id="errorMessageForm" class="errorMessageForm d-flex gap-2 justify-content-center align-items-center mt-3"></div>
             </div>
         </div>
         <!-- Успешные операции -->
         <div class="row" id="form__success" style="display:none;">
             <div class="col-12 d-flex justify-content-center ms-auto me-auto">
-                <div id="successMessageForm" class="successMessageForm d-flex gap-2 align-items-center mt-3"></div>
+                <div id="successMessageForm" class="successMessageForm d-flex gap-2 justify-content-center align-items-center mt-3"></div>
             </div>
         </div>
 

@@ -10,23 +10,24 @@ $("#form__user__avatar").on("submit", function (e) {
         processData: false,
         data: formData,
         type: 'post',
+        beforeSend: function () {
+            $('body,html').animate({scrollTop: 0}, 500);
+        },
         success: function (data) {
             data = JSON.parse(data);
             if (data.indexOf("Неверный формат!")) {
                 $("#form__user__avatar").trigger('reset');
-                $("#saveAvatar").fadeOut(300);
+                $("#saveAvatar").fadeToggle(300);
                 $("#successMessageForm").html("<i class='fa-regular fa-face-smile'></i>" + data);
-                $("#form__success").slideToggle(300);
-                
+                $("#form__success").fadeToggle(300);
                 setTimeout(function () {
-                    //$("#form__success").fadeOut(300);
-                    $("#form__success").slideToggle(300);
+                    $("#form__success").fadeToggle(300);
                 }, 5000);
             } else {
                 $("#errorMessageForm").html("<i class='fa-regular fa-face-angry'></i>" + data);
-                $("#form__errors").slideToggle(300);
+                $("#form__errors").fadeToggle(300);
                 setTimeout(function () {
-                    $("#form__errors").slideToggle(300);
+                    $("#form__errors").fadeToggle(300);
                 }, 5000);
             }
         },

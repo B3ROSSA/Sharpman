@@ -6,22 +6,27 @@ $("#formAuth").on("submit", function (e) {
         cache: false,
         data: $('#formAuth').serialize(),
         dataType: "html",
+        beforeSend: function () {
+            $("#btnAuth").prop("disabled", true);
+            $('body,html').animate({scrollTop: 0}, 500);
+        },
         success: function (data) {
             data = JSON.parse(data);
             if (data.indexOf("Неправильный логин или пароль!")) {
+                $("#form__errors").hide();
                 $("#successMessageForm").html("<i class='fa-regular fa-face-smile'></i>" + data);
-                $("#form__success").fadeIn(300);
+                $("#form__success").fadeToggle(300);
                 setTimeout(function () {
-                    $("#form__success").fadeOut(300);
+                    $("#form__success").fadeToggle(300);
                 }, 2000);
                 setTimeout(function () {
                     window.location.replace('profile.php');
                 }, 3000)
             } else {
                 $("#errorMessageForm").html("<i class='fa-regular fa-face-angry'></i>" + data);
-                $("#form__errors").fadeIn(300);
+                $("#form__errors").fadeToggle(300);
                 setTimeout(function () {
-                    $("#form__errors").fadeOut(300);
+                    $("#form__errors").fadeToggle(300);
                 }, 5000);
             }
         },
