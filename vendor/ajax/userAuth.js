@@ -18,10 +18,10 @@ $("#formAuth").on("submit", function (e) {
                 $("#form__success").fadeToggle(300);
                 setTimeout(function () {
                     $("#form__success").fadeToggle(300);
-                }, 2000);
+                }, 1000);
                 setTimeout(function () {
                     window.location.replace('profile.php');
-                }, 3000)
+                }, 2000)
             } else {
                 $("#errorMessageForm").html("<i class='fa-regular fa-face-angry'></i>" + data);
                 $("#form__errors").fadeToggle(300);
