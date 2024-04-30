@@ -1,30 +1,12 @@
 <?php
 include ("./vendor/components/header.php");
-if (!isset($_SESSION['user'])) {
+if ($_SESSION['user']['isAdmin'] != 1) {
     header('location: index.php');
 }
 ?>
 
 <section class="section__profile">
     <div class="container">
-
-        <!-- Ошибки -->
-
-        <div class="row mb-3" id="form__errors" style="display:none;">
-            <div class="col-12 d-flex justify-content-center ms-auto me-auto">
-                <div id="errorMessageForm"
-                    class="errorMessageForm d-flex gap-2 justify-content-center align-items-center mt-3"></div>
-            </div>
-        </div>
-
-        <!-- Успешные операции -->
-        <div class="row mb-3" id="form__success" style="display:none;">
-            <div class="col-12 d-flex justify-content-center ms-auto me-auto">
-                <div id="successMessageForm"
-                    class="successMessageForm d-flex gap-2 justify-content-center align-items-center mt-3"></div>
-            </div>
-        </div>
-
         <div class="row">
             <div class="section__title__block">
                 <h2 class="section__title">Админ-панель</h2>
@@ -424,15 +406,10 @@ if (!isset($_SESSION['user'])) {
 <?php
 include ("./vendor/components/footer.php");
 ?>
-<script src="./assets/scripts/script-profile.js"></script>
-<script src="./vendor/ajax/userChangeAvatar.js"></script>
-<script src="./vendor/ajax/userChangeEmail.js"></script>
-<script src="./vendor/ajax/userChangePhone.js"></script>
-<script src="./vendor/ajax/userChangePassword.js"></script>
 <script>
     jQuery(document).ready(function () {
         $("#account").toggleClass('active');
-        $("#dropdown__account").toggleClass('dropdown__active');
+        $("#dropdown__admin").toggleClass('dropdown__active');
         var searchParams = new URLSearchParams(window.location.search);
         if (searchParams.toString() === "") {
             console.log('пустой');

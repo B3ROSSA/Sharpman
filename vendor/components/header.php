@@ -73,6 +73,13 @@
                                             <li id="dropdown__account"><a class="dropdown-item btn__form"
                                                     href="./profile.php">Личный кабинет</a>
                                             </li>
+                                            <?php
+                                            if ($_SESSION['user']['isAdmin'] == 1):
+                                                ?>
+                                                <li id="dropdown__admin"><a class="dropdown-item btn__form"
+                                                        href="./admin-panel.php">Админ-панель</a>
+                                                </li>
+                                            <?php endif; ?>
                                             <li>
                                                 <hr class="dropdown-divider">
                                             </li>

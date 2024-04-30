@@ -57,7 +57,8 @@ if (!isset($_SESSION['user'])) {
             <!-- Данные пользователя -->
             <div class="col-12 col-lg-9">
                 <!-- ФИО -->
-                <div class="user__full__name mb-3 d-flex align-items-center flex-column flex-lg-row gap-lg-3 wow fadeInDown">
+                <div
+                    class="user__full__name mb-3 d-flex align-items-center flex-column flex-lg-row gap-lg-3 wow fadeInDown">
                     <h2 class="text-center text-lg-start"><?= $user['surname'] ?> <?= $user['name'] ?>
                         <?= $user['patronymic'] ?>
                     </h2>
@@ -131,6 +132,15 @@ if (!isset($_SESSION['user'])) {
                             </div>
                         </form>
                     </div>
+                </div>
+                <div
+                    class="profile__links mt-3 col d-flex flex-column flex-lg-row justify-content-center justify-content-lg-start align-items-center gap-3 flex-wrap m-lg-0">
+                    <a class="nav-link" href="./logout.php">Выход</a>
+                    <?php
+                    if ($_SESSION['user']['isAdmin'] == 1):
+                        ?>
+                        <a class="nav-link" href="./admin-panel.php">Админ-панель</a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
