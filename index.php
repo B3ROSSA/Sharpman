@@ -7,7 +7,7 @@ include ("./vendor/components/header.php");
     <div class="container-fluid">
         <div class="section__hero__body wow fadeInDown">
             <img src="./assets/img/logos/logo__hero.svg" alt="logo">
-            <a href="#" class="btn__appointment">Записаться</a>
+            <a href="#" class="btn__appointment createAppointment">Записаться</a>
         </div>
     </div>
 </section>
@@ -29,52 +29,52 @@ include ("./vendor/components/header.php");
         <div class="row pricelist__services__block" id="mainServices">
             <ul class="services__list">
                 <li class="service__item">
-                    <?php 
-                        $mainServices = $link->query("SELECT * FROM `services` WHERE `service_category` = 1");
-                        foreach($mainServices as $key => $value):
-                    ?>
-                    <p class="service">
-                        <?=$value['service_name']?>
-                        <span class="service__price"><?= $value['service_price'] ?> р</span>
-                    </p>
-                    <?php endforeach;?>
+                    <?php
+                    $mainServices = $link->query("SELECT * FROM `services` WHERE `service_category` = 1");
+                    foreach ($mainServices as $key => $value):
+                        ?>
+                        <p class="service">
+                            <?= $value['service_name'] ?>
+                            <span class="service__price"><?= $value['service_price'] ?> р</span>
+                            </p>
+                    <?php endforeach; ?>
                 </li>
             </ul>
         </div>
         <!-- Допонительные услуги -->
-        <div class="row pricelist__services__block" id="additionalServices">
+        <div class="row pricelist__services__block" id="additionalServices" style="display: none">
             <ul class="services__list">
                 <li class="service__item">
-                    <?php 
-                        $mainServices = $link->query("SELECT * FROM `services` WHERE `service_category` = 2");
-                        foreach($mainServices as $key => $value):
-                    ?>
-                    <p class="service">
-                        <?=$value['service_name']?>
-                        <span class="service__price"><?= $value['service_price'] ?> р</span>
-                    </p>
-                    <?php endforeach;?>
+                    <?php
+                    $mainServices = $link->query("SELECT * FROM `services` WHERE `service_category` = 2");
+                    foreach ($mainServices as $key => $value):
+                        ?>
+                        <p class="service">
+                            <?= $value['service_name'] ?>
+                            <span class="service__price"><?= $value['service_price'] ?> р</span>
+                            </p>
+                    <?php endforeach; ?>
                 </li>
             </ul>
         </div>
         <!-- Комплексные услуги -->
-        <div class="row pricelist__services__block" id="complexServices">
+        <div class="row pricelist__services__block" id="complexServices" style="display: none">
             <ul class="services__list">
                 <li class="service__item">
-                    <?php 
-                        $mainServices = $link->query("SELECT * FROM `services` WHERE `service_category` = 3");
-                        foreach($mainServices as $key => $value):
-                    ?>
-                    <p class="service">
-                        <?=$value['service_name']?>
-                        <span class="service__price"><?= $value['service_price'] ?> р</span>
-                    </p>
-                    <?php endforeach;?>
+                    <?php
+                    $mainServices = $link->query("SELECT * FROM `services` WHERE `service_category` = 3");
+                    foreach ($mainServices as $key => $value):
+                        ?>
+                        <p class="service">
+                            <?= $value['service_name'] ?>
+                            <span class="service__price"><?= $value['service_price'] ?> р</span>
+                            </p>
+                    <?php endforeach; ?>
                 </li>
             </ul>
         </div>
         <div class="row pricelist__button d-flex justify-content-center wow fadeInDown">
-            <a href="#" class="button__link">Оформить запись</a>
+            <a href="#" class="button__link createAppointment">Оформить запись</a>
         </div>
     </div>
 </section>
@@ -184,7 +184,7 @@ include ("./vendor/components/header.php");
                                 class="fa-solid fa-envelope contact__info__icon"></i>
                             <p>Напишите нам:</p>
                         </div>
-                        <a class="contact__body" href="mailto:job@sharpman.ru">example@sharpman.ru</a>
+                        <a class="contact__body" href="mailto:thesharpman@mail.ru">thesharpman@mail.ru</a>
                     </div>
                 </div>
                 <div class="col-12 col-lg-3 d-flex justify-content-center gap-3 wow fadeInLeft">

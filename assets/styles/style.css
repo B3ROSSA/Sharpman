@@ -1269,6 +1269,36 @@ table th {
     color: var(--white);
 }
 
+/* ================================================================================================================ */
+/* ================= ================= ===== МОДАЛЬНОЕ ОКНО ОНЛАЙН-ЗАПИСЬ ===== ================= ================= */
+/* ================================================================================================================ */
+.modal__appointment .modal-content {
+    border-radius: 0;
+    border: none;
+}
+
+.modal__appointment .modal-title {
+    font-size: 24px;
+    flex: 1;
+}
+
+.form__appointment label {
+    font-size: 20px;
+}
+
+.form__appointment select option {
+    color: var(--black);
+}
+
+.form__appointment select option:disabled {
+    color: var(--accent-2);
+    font-size: 20px;
+}
+
+.form__appointment hr {
+    width: 100%;
+}
+
 /* ================ */
 /* Медиа-запросы */
 /* ================ */

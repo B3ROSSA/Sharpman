@@ -105,4 +105,87 @@
         </div>
     </header>
     <a class="back-to-top"></a>
+    <!-- Онлайн-запись -->
+    <div class="modal fade modal__appointment" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-center">
+                    <h5 class="modal-title d-flex justify-content-center align-items-center gap-3"
+                        id="staticBackdropLabel">Оформить запись</h5>
+                    <i class="fa-solid fa-xmark" data-bs-dismiss="modal" aria-label="Close"></i>
+                </div>
+                <div class="modal-body">
+                    <form class="form__appointment" action="./vendor/php/appointments/updateAppointment.php"
+                        method="post">
+                        <!-- Выбор барбера -->
+                        <div class="d-flex flex-column align-items-center gap-3">
+                            <?php
+                            $barbers = $link->query("SELECT * FROM `users` WHERE `user_status` = '2'");
+                            ?>
+                            <label for="appointment_barbers">Выберите барбера</label>
+                            <select name="appointment_barbers" id="appointment_barbers">
+                                <option selected disabled>Барберы</option>
+                                <?php
+                                foreach ($barbers as $key => $value):
+                                    ?>
+                                    <option value="<?= $value['id'] ?>"><?= $value['name'] ?>     <?= $value['surname'] ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                            <hr>
+                        </div>
+                        <!-- Выбор услуги -->
+                        <div class="d-flex flex-column align-items-center gap-3" id="select_service"
+                            style="display: none !important;">
+                            <?php
+                            $appointment_services_categories = $link->query("SELECT * FROM `services_categories`");
+                            ?>
+                            <label for="appointment_services">Выберите услугу</label>
+                            <select name="appointment_services" id="appointment_services">
+                                <option selected disabled>Услуги</option>
+                                <?php
+                                foreach ($appointment_services_categories as $key => $value):
+                                    $services = $link->query("SELECT * FROM `services` WHERE `service_category` = '{$value['id']}'");
+                                    ?>
+                                    <option disabled value="<?= $value['id'] ?>"><?= $value['services_category_name'] ?>
+                                    </option>
+                                    <?php
+                                    foreach ($services as $keyService => $valueService):
+                                        ?>
+                                        <option value="<?= $valueService['id'] ?>"><?= $valueService['service_name'] ?></option>
+                                    <?php endforeach; ?>
+                                    <?php
+                                endforeach;
+                                ?>
+                            </select>
+                            <hr>
+                        </div>
+                        <!-- Выбор даты -->
+                        <div class="d-flex flex-column align-items-center gap-3" id="select_date"
+                            style="display: none !important;">
+                            <div class="label">
+                                <label for="">Выберите дату</label>
+                            </div>
+                            <div id="schedule_id">
+                            </div>
+                            <hr>
+                        </div>
+                        <!-- Выбор времени -->
+                        <div class="d-flex flex-column align-items-center gap-3" id="select_time"
+                            style="display: none !important;">
+                            <div class="label">
+                                <label for="">Выберите время</label>
+                            </div>
+                            <div id="appointment_id"></div>
+                        </div>
+                        <!-- Кнопка -->
+                        <div class="d-flex flex-column align-items-center gap-3 mt-3" id="button"
+                            style="display: none !important;">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
     <main>
