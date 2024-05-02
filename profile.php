@@ -146,6 +146,92 @@ if (!isset($_SESSION['user'])) {
         </div>
     </div>
 </section>
+<section class="section__appointments">
+    <div class="container">
+        <div class="row wow fadeInDown">
+            <div class="section__title__block">
+                <h2 class="section__title">Мои записи</h2>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <?php
+            $checkUserStatus = $link->query("SELECT `user_status` FROM `users` WHERE `id` = '{$_SESSION['user']['id']}'");
+            $profileUserStatus = mysqli_fetch_assoc($checkUserStatus);
+            if ($profileUserStatus['user_status'] == '1'):
+                ?>
+                <table class="table table-hover admin__table" id="table_user_appoinment">
+                    <thead>
+                        <tr>
+                            <th scope="col">Барбер</th>
+                            <th scope="col">Услуга</th>
+                            <th scope="col">Дата</th>
+                            <th scope="col">Время</th>
+                            <th scope="col">Стоимость</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $userAppointments = $link->query("SELECT `appointments_barbers`.*, `appointments_schedule`.*, `appointments_dates`.*, `services`.*, `appointments`.*, DATE_FORMAT(`time`, '%H:%i') AS `appointment_time`, DATE_FORMAT(`date`, '%d.%m.%Y') AS `appointment_date`
+                    FROM `appointments` 
+                        LEFT JOIN `appointments_barbers` ON `appointments`.`barber_id` = `appointments_barbers`.`id` 
+                        LEFT JOIN `appointments_schedule` ON `appointments`.`schedule_id` = `appointments_schedule`.`id` 
+                        LEFT JOIN `appointments_dates` ON `appointments_schedule`.`date_id` = `appointments_dates`.`id` 
+                        LEFT JOIN `services` ON `appointments`.`service_id` = `services`.`id` WHERE `appointments`.`user_id` = '{$_SESSION['user']['id']}'");
+                        foreach ($userAppointments as $key => $value):
+                            ?>
+                            <tr>
+                                <th scope="row"><?= $value['full_name'] ?></th>
+                                <td><?= $value['service_name'] ?></td>
+                                <td><?= $value['appointment_date'] ?></td>
+                                <td><?= $value['appointment_time'] ?></td>
+                                <td><?= $value['service_price'] ?> р.</td>
+                                <td>
+                                    <a href="./vendor/php/user/deleteUserAppointment.php?id=<?= $value['id'] ?>"
+                                        class="admin__table__btn" name="btnCancelAppointment"><i class="fa-solid fa-x"></i></a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif;
+            if ($profileUserStatus['user_status'] == '2'): ?>
+                <table class="table table-hover admin__table" id="table_user_appoinment">
+                    <thead>
+                        <tr>
+                            <th scope="col">Клиент</th>
+                            <th scope="col">Телефон</th>
+                            <th scope="col">Услуга</th>
+                            <th scope="col">Дата</th>
+                            <th scope="col">Время</th>
+                            <th scope="col">Стоимость</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $userAppointments = $link->query("SELECT  `users`.*, `appointments_barbers`.*, `appointments_schedule`.*, `appointments_dates`.*, `services`.*, `appointments`.*, DATE_FORMAT(`time`, '%H:%i') AS `appointment_time`, DATE_FORMAT(`date`, '%d.%m.%Y') AS `appointment_date`
+                    FROM `appointments` 
+                        LEFT JOIN `users` ON `appointments`.`user_id` = `users`.`id` 
+                        LEFT JOIN `appointments_barbers` ON `appointments`.`barber_id` = `appointments_barbers`.`id` 
+                        LEFT JOIN `appointments_schedule` ON `appointments`.`schedule_id` = `appointments_schedule`.`id` 
+                        LEFT JOIN `appointments_dates` ON `appointments_schedule`.`date_id` = `appointments_dates`.`id` 
+                        LEFT JOIN `services` ON `appointments`.`service_id` = `services`.`id` WHERE `appointments_barbers`.`user_id` = '{$_SESSION['user']['id']}';");
+                        foreach ($userAppointments as $key => $value):
+                            ?>
+                            <tr>
+                                <th scope="row"><?= $value['name'] ?>         <?= $value['surname'] ?></th>
+                                <td><?= $value['phone'] ?></td>
+                                <td><?= $value['service_name'] ?></td>
+                                <td><?= $value['appointment_date'] ?></td>
+                                <td><?= $value['appointment_time'] ?></td>
+                                <td><?= $value['service_price'] ?> р.</td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>
 
 <?php
 include ("./vendor/components/footer.php");

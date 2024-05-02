@@ -121,7 +121,7 @@
                         <!-- Выбор барбера -->
                         <div class="d-flex flex-column align-items-center gap-3">
                             <?php
-                            $barbers = $link->query("SELECT * FROM `users` WHERE `user_status` = '2'");
+                            $barbers = $link->query("SELECT * FROM `appointments_barbers`");
                             ?>
                             <label for="appointment_barbers">Выберите барбера</label>
                             <select name="appointment_barbers" id="appointment_barbers">
@@ -129,7 +129,7 @@
                                 <?php
                                 foreach ($barbers as $key => $value):
                                     ?>
-                                    <option value="<?= $value['id'] ?>"><?= $value['name'] ?>     <?= $value['surname'] ?>
+                                    <option value="<?= $value['id'] ?>"><?= $value['full_name'] ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -165,7 +165,7 @@
                         <div class="d-flex flex-column align-items-center gap-3" id="select_date"
                             style="display: none !important;">
                             <div class="label">
-                                <label for="">Выберите дату</label>
+                                <p>Выберите дату</p>
                             </div>
                             <div id="schedule_id">
                             </div>
@@ -175,7 +175,7 @@
                         <div class="d-flex flex-column align-items-center gap-3" id="select_time"
                             style="display: none !important;">
                             <div class="label">
-                                <label for="">Выберите время</label>
+                                <p>Выберите время</p>
                             </div>
                             <div id="appointment_id"></div>
                         </div>

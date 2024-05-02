@@ -1075,7 +1075,8 @@ footer ul {
 /* ================= ================= ========= ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ ========= ================= ================= */
 /* ================================================================================================================ */
 
-.section__profile {
+.section__profile,
+.section__appointments {
     background-color: var(--black);
 }
 
@@ -1261,7 +1262,8 @@ table th {
     font-size: 20px !important;
 }
 
-.btnToggleBlock {
+.btnToggleBlock,
+.btnAdminLink {
     padding: 0;
     text-decoration: none;
     cursor: pointer;
@@ -1282,8 +1284,10 @@ table th {
     flex: 1;
 }
 
-.form__appointment label {
+.form__appointment label,
+.form__appointment p {
     font-size: 20px;
+    margin: 0;
 }
 
 .form__appointment select option {
@@ -1429,11 +1433,13 @@ table th {
         width: 100%;
     }
 
-    .section__profile {
+    .section__profile,
+    .section__appointments {
         padding: 100px 10px;
     }
 
-    .section__profile .section__title {
+    .section__profile .section__title,
+    .section__appointments .section__title {
         font-size: 50px;
         letter-spacing: 2px;
     }
