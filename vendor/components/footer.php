@@ -54,7 +54,8 @@
                     <div>
                         <h2 class="text-center text-lg-end">Свяжитесь с нами</h2>
                         <!-- Контакты -->
-                        <div class="footer__contacts d-flex gap-2 flex-column align-items-center align-items-lg-end mb-3">
+                        <div
+                            class="footer__contacts d-flex gap-3 flex-column align-items-center gap-lg-2 align-items-lg-end mb-3">
                             <div class="d-flex align-items-center gap-2 footer__contact">
                                 <i class="fa-solid fa-phone footer__contact__info__icon" aria-hidden="true"></i>
                                 <a class="nav-link footer__contact__link" href="tel:+79081149616">+7-908-114-96-16</a>
