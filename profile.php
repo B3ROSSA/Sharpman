@@ -46,6 +46,7 @@ if (!isset($_SESSION['user'])) {
                         <label class="user__avatar" for="user__avatar__upload">
                             <img class="user__avatar__img" id="user__avatar__img"
                                 src="./assets/img/avatars/<?= $user['avatar'] ?>">
+                            <img class="user__avatar__img overlay" src="./assets/img/avatars/overlay.png" alt="avatar">
                         </label>
                         <input type="file" id="user__avatar__upload" name="user__avatar__upload">
                     </div>
@@ -58,15 +59,27 @@ if (!isset($_SESSION['user'])) {
             <div class="col-12 col-lg-9">
                 <!-- ФИО -->
                 <div
-                    class="user__full__name mb-3 d-flex align-items-center flex-column flex-lg-row gap-lg-3 wow fadeInDown">
-                    <h2 class="text-center text-lg-start"><?= $user['surname'] ?> <?= $user['name'] ?>
-                        <?= $user['patronymic'] ?>
-                    </h2>
-                    <span><?= $user['user__status__name'] ?></span>
+                    class="d-flex align-items-center justify-content-center justify-content-lg-between mt-3 mt-lg-0 mb-3 wow fadeInDown">
+                    <div
+                        class="user__full__name d-flex align-items-center flex-column flex-lg-row gap-lg-3 wow fadeInDown">
+                        <h2 class="text-center text-lg-start"><?= $user['surname'] ?> <?= $user['name'] ?>
+                            <?= $user['patronymic'] ?>
+                        </h2>
+                        <span class="mt-1 mt-lg-0"><?= $user['user__status__name'] ?></span>
+                    </div>
+                    <div class="d-none d-lg-flex align-items-center gap-3">
+                        <?php
+                        if ($_SESSION['user']['isAdmin'] == 1):
+                            ?>
+                            <a class="profile__link nav-link" href="./admin-panel.php">Админ-панель</a>
+                        <?php endif; ?>
+                        <a class="profile__link nav-link" href="./logout.php">Выход</a>
+                    </div>
+
                 </div>
-                <div class="col d-flex gap-2 flex-column align-items-center gap-lg-0">
+                <div class="col d-flex gap-2 flex-column align-items-center gap-lg-3">
                     <!-- Email -->
-                    <div class="user__profile__data mb-3 wow fadeInDown">
+                    <div class="user__profile__data wow fadeInDown">
                         <div class="user__info d-flex flex-column align-items-center gap-3 flex-wrap m-0 flex-lg-row">
                             <div class="user__info__title">Email:</div>
                             <div class="user__info d-flex align-items-center gap-2">
@@ -86,7 +99,7 @@ if (!isset($_SESSION['user'])) {
                         </form>
                     </div>
                     <!-- Phone -->
-                    <div class="user__profile__data mb-3 wow fadeInDown">
+                    <div class="user__profile__data wow fadeInDown">
                         <div class="user__info d-flex flex-column align-items-center gap-3 flex-wrap m-0 flex-lg-row">
                             <div class="user__info__title">Номер телефона:</div>
                             <div class="user__info d-flex align-items-center gap-2">
@@ -106,7 +119,7 @@ if (!isset($_SESSION['user'])) {
                         </form>
                     </div>
                     <!-- Password -->
-                    <div class="user__profile__data mb-3 wow fadeInDown">
+                    <div class="user__profile__data wow fadeInDown">
                         <div
                             class="user__info d-flex justify-content-center justify-content-lg-start align-items-center gap-3 flex-wrap m-0">
                             <div class="user__info__title">Изменить пароль</div>
@@ -134,13 +147,13 @@ if (!isset($_SESSION['user'])) {
                     </div>
                 </div>
                 <div
-                    class="profile__links mt-3 col d-flex flex-column flex-lg-row justify-content-center justify-content-lg-start align-items-center gap-3 flex-wrap m-lg-0">
-                    <a class="nav-link" href="./logout.php">Выход</a>
+                    class="profile__links mt-3 col d-flex d-lg-none flex-column flex-lg-row justify-content-center justify-content-lg-start align-items-center gap-3 flex-wrap m-lg-0">
                     <?php
                     if ($_SESSION['user']['isAdmin'] == 1):
                         ?>
-                        <a class="nav-link" href="./admin-panel.php">Админ-панель</a>
+                        <a class="profile__link nav-link" href="./admin-panel.php">Админ-панель</a>
                     <?php endif; ?>
+                    <a class="profile__link nav-link" href="./logout.php">Выход</a>
                 </div>
             </div>
         </div>

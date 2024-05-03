@@ -61,11 +61,6 @@ button:disabled {
     filter: brightness(0.5);
 }
 
-button:hover:disabled {
-    background-size: 0% 100%;
-    color: var(--white);
-}
-
 .button__link {
     padding: 5px 10px;
     text-decoration: none;
@@ -83,11 +78,6 @@ button:hover:disabled {
     width: max-content;
 }
 
-.button__link:hover {
-    color: var(--white);
-    background-size: 100% 100%;
-}
-
 /* Кнопка "Наверх" */
 .back-to-top {
     position: fixed;
@@ -100,13 +90,6 @@ button:hover:disabled {
     display: none;
     cursor: pointer;
     z-index: 50;
-}
-
-.back-to-top:hover,
-.back-to-top:focus {
-    outline: none;
-    background-color: rgba(194, 97, 0);
-    transition: 0.3s ease-in-out;
 }
 
 /* Центрирование стрелки */
@@ -152,15 +135,6 @@ button:hover:disabled {
     content: "";
     transition: width 0.3s ease-out;
     padding: inherit;
-}
-
-.nav-link:hover {
-    color: var(--white);
-}
-
-.nav-link:hover:after,
-.nav-link:focus:after {
-    width: 100%;
 }
 
 .active::after {
@@ -216,10 +190,6 @@ ol {
     content: "";
     transition: width 0.3s ease-out;
     padding: inherit;
-}
-
-.breadcrumb-item a:hover::after {
-    width: 100%;
 }
 
 .breadcrumb-item+.breadcrumb-item::before {
@@ -331,11 +301,6 @@ form input:autofill {
     letter-spacing: 2px;
 }
 
-.btn__form:hover {
-    color: var(--black);
-    background-size: 100% 100%;
-}
-
 .errorMessage {
     color: var(--accent-2);
     letter-spacing: 3px;
@@ -368,10 +333,6 @@ form input:autofill {
     transition: 0.3s ease all;
 }
 
-.form__link:hover {
-    color: var(--accent-1);
-}
-
 /* Модальные окна */
 .modal-content {
     background-color: var(--black);
@@ -387,10 +348,6 @@ form input:autofill {
 }
 
 .modal__btn {
-    color: var(--accent-1);
-}
-
-.modal__btn:hover {
     color: var(--accent-1);
 }
 
@@ -458,10 +415,6 @@ header .nav-link {
     color: var(--white);
 }
 
-.dropdown-item:hover {
-    background-color: transparent;
-}
-
 .dropdown-menu li .btn__form {
     font-size: 16px !important;
     border: none !important;
@@ -520,11 +473,6 @@ footer ul {
     color: var(--accent-1);
     font-size: 26px;
 }
-
-.social__links i:hover {
-    filter: grayscale(0);
-}
-
 
 .copyright {
     color: var(--form-text);
@@ -689,12 +637,6 @@ footer ul {
     position: relative;
 }
 
-.btn__appointment:hover {
-    color: var(--white);
-    background-size: 100% 100%;
-    text-shadow: 1px 1px 1px #000000;
-}
-
 /* ================ */
 /* Секция Прайс-лист */
 /* ================ */
@@ -740,15 +682,6 @@ footer ul {
     background-color: var(--accent-2);
     content: "";
     transition: width 0.3s ease-out;
-}
-
-.services__title:hover {
-    color: var(--black);
-}
-
-.services__title:hover::after,
-.services__title:focus::after {
-    width: 100%;
 }
 
 .service__active {
@@ -931,10 +864,6 @@ footer ul {
     letter-spacing: 1px;
 }
 
-.contact__info a:hover {
-    color: var(--accent-1);
-}
-
 .contacts__map iframe {
     padding: 0 !important;
     border: 2px solid var(--accent-1);
@@ -1064,11 +993,6 @@ footer ul {
     transition: width 0.3s ease-out;
 }
 
-.form__togglers a:hover:after,
-.form__togglers a:focus:after {
-    width: 100%;
-}
-
 .form__toggler__active::after {
     display: block !important;
     position: absolute !important;
@@ -1104,6 +1028,10 @@ footer ul {
     max-width: 200px;
 }
 
+.user__avatar {
+    position: relative;
+}
+
 .user__avatar__img {
     border: 1px solid var(--accent-1);
     cursor: pointer;
@@ -1112,7 +1040,17 @@ footer ul {
     min-height: 200px;
     min-width: 200px;
     object-fit: cover;
-    object-position: center
+    object-position: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
 #user__avatar__upload,
@@ -1127,7 +1065,8 @@ footer ul {
     text-decoration-color: var(--accent-1);
     text-underline-offset: 5px;
     text-shadow: -1px 1px 0px rgba(255, 255, 255, 0.5);
-    line-height: normal;
+    line-height: 35px;
+    margin-bottom: 0;
 }
 
 .user__full__name span {
@@ -1169,17 +1108,11 @@ footer ul {
     transform: rotate(45deg);
 }
 
-.btnChangeInfo:hover,
-.change__active {
-    color: var(--accent-2);
-    transform: none;
-}
-
 .user__profile__data {
     width: 300px;
 }
 
-.profile__links a {
+.profile__link {
     color: var(--white);
     padding: 0;
     letter-spacing: 1px;
@@ -1224,16 +1157,6 @@ table th {
     color: var(--white);
     transition: 0.3s ease all;
     font-size: 18px;
-}
-
-.table-hover>tbody>tr:hover {
-    background-color: var(--accent-1) !important;
-    color: var(--black) !important;
-}
-
-.table-hover>tbody>tr:hover .admin__table__btn {
-    background-color: transparent;
-    color: var(--black);
 }
 
 .admin__table thead {
@@ -1464,6 +1387,10 @@ table th {
         font-size: 50px;
         letter-spacing: 2px;
     }
+
+    .form__user__avatar {
+        max-height: 200px;
+    }
 }
 
 @media (min-width: 1200px) {
@@ -1538,5 +1465,103 @@ table th {
     header .container-fluid {
         padding-right: var(--bs-gutter-x, .75rem) !important;
         padding-left: var(--bs-gutter-x, .75rem) !important;
+    }
+}
+
+
+@media (hover: hover) {
+    button:hover:disabled {
+        background-size: 0% 100%;
+        color: var(--white);
+    }
+
+    .button__link:hover {
+        color: var(--white);
+        background-size: 100% 100%;
+    }
+
+    .back-to-top:hover,
+    .back-to-top:focus {
+        outline: none;
+        background-color: rgba(194, 97, 0);
+        transition: 0.3s ease-in-out;
+    }
+
+    .nav-link:hover {
+        color: var(--white);
+    }
+
+    .nav-link:hover:after,
+    .nav-link:focus:after {
+        width: 100%;
+    }
+
+    .breadcrumb-item a:hover::after {
+        width: 100%;
+    }
+
+    .btn__form:hover {
+        color: var(--black);
+        background-size: 100% 100%;
+    }
+
+    .form__link:hover {
+        color: var(--accent-1);
+    }
+
+    .modal__btn:hover {
+        color: var(--accent-1);
+    }
+
+    .dropdown-item:hover {
+        background-color: transparent;
+    }
+
+    .social__links i:hover {
+        filter: grayscale(0);
+    }
+
+    .btn__appointment:hover {
+        color: var(--white);
+        background-size: 100% 100%;
+        text-shadow: 1px 1px 1px #000000;
+    }
+
+    .services__title:hover {
+        color: var(--black);
+    }
+
+    .services__title:hover::after,
+    .services__title:focus::after {
+        width: 100%;
+    }
+
+    .contact__info a:hover {
+        color: var(--accent-1);
+    }
+
+    .form__togglers a:hover:after,
+    .form__togglers a:focus:after {
+        width: 100%;
+    }
+
+    .user__avatar:hover .overlay {
+        opacity: 0.9;
+    }
+
+    .btnChangeInfo:hover,
+    .change__active {
+        color: var(--accent-2);
+        transform: none;
+    }
+
+    .table-hover>tbody>tr:hover {
+        background-color: var(--accent-1) !important;
+        color: var(--black) !important;
+    }
+
+    .table-hover>tbody>tr:hover .admin__table__btn {
+        background-color: transparent;
+        color: var(--black);
     }
 }
