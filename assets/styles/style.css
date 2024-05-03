@@ -1230,6 +1230,7 @@ table th {
     border: 1px solid var(--accent-1);
 }
 
+/* Админ формы */
 .admin__form {
     padding: 10px;
     border: 1px solid var(--accent-1);
@@ -1269,6 +1270,10 @@ table th {
     cursor: pointer;
     letter-spacing: 1px;
     color: var(--white);
+}
+
+.admin_new_appointment_input input {
+    width: 150px;
 }
 
 /* ================================================================================================================ */

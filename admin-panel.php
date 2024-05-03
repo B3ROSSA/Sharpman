@@ -19,23 +19,28 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                 <!-- ЗАПИСИ КЛИЕНТОВ -->
                 <!--  -->
 
-                <!--Добавление новой акции-->
-                <div class="admin__block__form mb-3 mt-3" id="stocks_block">
+                <!--Добавление записи клиента -->
+                <div class="admin__block__form mb-3 mt-3" id="all_appointments_block">
                     <div class="mb-3 mt-3 d-flex justify-content-between align-items-center gap-3">
                         <h3 class="admin__block__title">Записи клиентов</h3>
-                        <a href="./vendor/php/admin/appointments/updateDates.php"
-                            class="nav-link active btnAdminLink">Обновить
-                            расписание на месяц</a>
-                        <a class="nav-link btnToggleBlock" id="toggleStocks">Открыть/Закрыть</a>
+                        <a class="nav-link btnToggleBlock" id="toggleAllAppointments">Открыть/Закрыть таблицу</a>
                     </div>
-                    <!--Добавление новой акции-->
-                    <form class="d-flex align-items-center gap-3 admin__form"
-                        action="./vendor/php/admin/stocks/addStock.php" method="post" enctype="multipart/form-data">
-                        <div>
-                            <h3 class="m-0">Добавление рабочих дней для барбера</h3>
+                    <!--Добавление записи клиента -->
+                    <form class="d-flex flex-wrap align-items-center gap-3 admin__form"
+                        action="./vendor/php/admin/appointments/updateAppointment.php" method="post"
+                        enctype="multipart/form-data">
+                        <div class="col-12">
+                            <h3 class="m-0">Добавление новой записи</h3>
+                        </div>
+                        <div class="admin_new_appointment_input">
+                            <input name="client_name" id="client_name" type="text" placeholder="Имя клиента" required>
+                        </div>
+                        <div class="admin_new_appointment_input">
+                            <input name="client_phone" id="client_phone" type="phone" placeholder="Телефон клиента"
+                                required>
                         </div>
                         <div>
-                            <select name="all_barbers" id="all_barbers">
+                            <select name="new_appointment_barbers" id="new_appointment_barbers" required>
                                 <option selected disabled>Барберы</option>
                                 <?php
                                 $allBarbers = $link->query("SELECT * FROM `appointments_barbers`");
@@ -45,24 +50,35 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                                 <?php endforeach; ?>
                             </select>
                         </div>
-                        <div>
-                            <select name="all_barbers" id="all_barbers">
-                                <option selected disabled>Даты</option>
+                        <div id="new_schedule_id">
+                        </div>
+                        <div id="new_appointment_id">
+                        </div>
+                        <div id="new_appointment_services">
+                            <select name="appointment_services" id="appointment_services" required>
+                                <option selected disabled>Услуги</option>
                                 <?php
-                                $allDates = $link->query("SELECT *, DATE_FORMAT(`date`, '%d.%m.%Y') AS `appointment_date` FROM `appointments_dates`");
-                                foreach ($allDates as $key => $value):
+                                foreach ($appointment_services_categories as $key => $value):
+                                    $services = $link->query("SELECT * FROM `services` WHERE `service_category` = '{$value['id']}'");
                                     ?>
-                                    <option value="<?= $value['id'] ?>"><?= $value['appointment_date'] ?></option>
-                                <?php endforeach; ?>
+                                    <option disabled value="<?= $value['id'] ?>"><?= $value['services_category_name'] ?>
+                                    </option>
+                                    <?php
+                                    foreach ($services as $keyService => $valueService):
+                                        ?>
+                                        <option value="<?= $valueService['id'] ?>"><?= $valueService['service_name'] ?></option>
+                                    <?php endforeach; ?>
+                                    <?php
+                                endforeach;
+                                ?>
                             </select>
                         </div>
-                        <div>
-                            <button class="admin__table__btn" name="btnAddStock"><i class="fa-solid fa-check"></i>
+                        <div id="new_appointment_button">
                         </div>
                     </form>
                 </div>
-                <!-- Таблица акций -->
-                <div class="admin__block__table mb-5" id="table_stocks">
+                <!-- Таблица всех записей -->
+                <div class="admin__block__table mb-5" id="table_all_appointments">
                     <table class="table table-hover admin__table" id="table_user_appoinment">
                         <thead>
                             <tr>
@@ -89,15 +105,15 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                                 <tr>
                                     <th scope="row"><?= $value['full_name'] ?></th>
                                     <td>
-                                        <?= $value['name'] ?>     <?= $value['surname'] ?>
+                                        <?= $value['name'] ?>     <?= $value['surname'] ?>     <?= $value['client_name'] ?>
                                     </td>
-                                    <td><?= $value['phone'] ?></td>
+                                    <td><?= $value['phone'] ?>     <?= $value['client_phone'] ?></td>
                                     <td><?= $value['service_name'] ?></td>
                                     <td><?= $value['appointment_date'] ?></td>
                                     <td><?= $value['appointment_time'] ?></td>
                                     <td><?= $value['service_price'] ?> р.</td>
                                     <td>
-                                        <a href="./vendor/php/user/deleteUserAppointment.php?id=<?= $value['id'] ?>"
+                                        <a href="./vendor/php/admin/appointments/deleteUserAppointment.php?id=<?= $value['id'] ?>"
                                             class="admin__table__btn" name="btnCancelAppointment"><i
                                                 class="fa-solid fa-x"></i></a>
                                     </td>
@@ -106,53 +122,22 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                         </tbody>
                     </table>
                 </div>
-                <!-- Изменение акции -->
-                <?php
-                if (isset($_GET['id_stock'])):
-                    $selectStock = $link->query("SELECT * FROM `stocks` WHERE `id` = '{$_GET['id_stock']}'");
-                    $stock = mysqli_fetch_assoc($selectStock);
-                    ?>
-                    <!--<div class="admin__block__form mb-5" id="changeStock">
-                                        Изменение акции
-                                        <form class="d-flex align-items-center gap-3 admin__form"
-                                            action="./vendor/php/admin/stocks/changeStock.php" method="post" enctype="multipart/form-data">
-                                            <div>
-                                                <h3 class="m-0">Изменение акции</h3>
-                                            </div>
-                                            <div class="d-flex align-items-center gap-3">
-                                                <input type="hidden" name="stock_id" value="<?= $_GET['id_stock'] ?>">
-                                                <input type="text" name="stock_title" id="stock_title" placeholder="Наименование акции"
-                                                    value="<?= $stock['stock_title'] ?>" required>
-                                            </div>
-                                            <div>
-                                                <textarea name="stock_description" id="stock_description" placeholder="Описание барбера"
-                                                    required><?= $stock['stock_description'] ?></textarea>
-                                            </div>
-                                            <div>
-                                                <input type="file" name="stock_img" placeholder="Изображение">
-                                            </div>
-                                            <div>
-                                                <button class="admin__table__btn" name="btnChangeStock"><i class="fa-solid fa-check"></i>
-                                            </div>
-                                        </form>
-                                    </div>-->
-                <?php endif; ?>
                 <hr class="hr__dividing">
 
                 <!--  -->
-                <!-- ЗАПИСИ КЛИЕНТОВ -->
+                <!-- РАСПИСАНИЕ БАРБЕРОВ -->
                 <!--  -->
 
-                <!--Добавление новой акции-->
-                <div class="admin__block__form mb-3 mt-3" id="stocks_block">
+                <!--Добавление рабочего дня для барбера -->
+                <div class="admin__block__form mb-3 mt-3" id="schedule_block">
                     <div class="mb-3 mt-3 d-flex justify-content-between align-items-center gap-3">
                         <h3 class="admin__block__title">Расписание барберов</h3>
                         <a href="./vendor/php/admin/appointments/updateDates.php"
                             class="nav-link active btnAdminLink">Обновить
                             расписание на месяц</a>
-                        <a class="nav-link btnToggleBlock" id="toggleStocks">Открыть/Закрыть</a>
+                        <a class="nav-link btnToggleBlock" id="toggleSchedule">Открыть/Закрыть таблицу</a>
                     </div>
-                    <!--Добавление новой акции-->
+                    <!--Добавление рабочего дня для барбера -->
                     <form class="d-flex align-items-center gap-3 admin__form"
                         action="./vendor/php/admin/appointments/addBarberSchedule.php" method="post"
                         enctype="multipart/form-data">
@@ -186,8 +171,8 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                         </div>
                     </form>
                 </div>
-                <!-- Таблица акций -->
-                <div class="admin__block__table mb-5" id="table_stocks">
+                <!-- Таблица расписания -->
+                <div class="admin__block__table mb-5" id="table_schedule" style="display: none">
                     <table class="table table-hover admin__table" id="table_user_appoinment">
                         <thead>
                             <tr>
@@ -210,7 +195,7 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                                     </td>
                                     <td>
                                         <a href="./vendor/php/admin/appointments/deleteBarberSchedule.php?id=<?= $value['id'] ?>"
-                                            class="admin__table__btn" name="btnCancelAppointment"><i
+                                            class="admin__table__btn" name="btnCancelSchedule"><i
                                                 class="fa-solid fa-x"></i></a>
                                     </td>
                                 </tr>
@@ -218,37 +203,6 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                         </tbody>
                     </table>
                 </div>
-                <!-- Изменение акции -->
-                <?php
-                if (isset($_GET['id_stock'])):
-                    $selectStock = $link->query("SELECT * FROM `stocks` WHERE `id` = '{$_GET['id_stock']}'");
-                    $stock = mysqli_fetch_assoc($selectStock);
-                    ?>
-                    <!--<div class="admin__block__form mb-5" id="changeStock">
-                                        Изменение акции
-                                        <form class="d-flex align-items-center gap-3 admin__form"
-                                            action="./vendor/php/admin/stocks/changeStock.php" method="post" enctype="multipart/form-data">
-                                            <div>
-                                                <h3 class="m-0">Изменение акции</h3>
-                                            </div>
-                                            <div class="d-flex align-items-center gap-3">
-                                                <input type="hidden" name="stock_id" value="<?= $_GET['id_stock'] ?>">
-                                                <input type="text" name="stock_title" id="stock_title" placeholder="Наименование акции"
-                                                    value="<?= $stock['stock_title'] ?>" required>
-                                            </div>
-                                            <div>
-                                                <textarea name="stock_description" id="stock_description" placeholder="Описание барбера"
-                                                    required><?= $stock['stock_description'] ?></textarea>
-                                            </div>
-                                            <div>
-                                                <input type="file" name="stock_img" placeholder="Изображение">
-                                            </div>
-                                            <div>
-                                                <button class="admin__table__btn" name="btnChangeStock"><i class="fa-solid fa-check"></i>
-                                            </div>
-                                        </form>
-                                    </div>-->
-                <?php endif; ?>
                 <hr class="hr__dividing">
 
                 <!--  -->
@@ -259,7 +213,7 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                 <div class="admin__block__form mb-3 mt-3" id="stocks_block">
                     <div class="mb-3 mt-3 d-flex justify-content-between align-items-center gap-3">
                         <h3 class="admin__block__title">Страница "Акции"</h3>
-                        <a class="nav-link btnToggleBlock" id="toggleStocks">Открыть/Закрыть</a>
+                        <a class="nav-link btnToggleBlock" id="toggleStocks">Открыть/Закрыть таблицу</a>
                     </div>
                     <!-- Добавление новой акции -->
                     <form class="d-flex align-items-center gap-3 admin__form"
@@ -331,9 +285,9 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                                 <h3 class="m-0">Изменение акции</h3>
                             </div>
                             <div class="d-flex align-items-center gap-3">
-                                <input type="hidden" name="stock_id" value="< ?= $_GET['id_stock'] ?>">
+                                <input type="hidden" name="stock_id" value="<?= $_GET['id_stock'] ?>">
                                 <input type="text" name="stock_title" id="stock_title" placeholder="Наименование акции"
-                                    value="< ?= $stock['stock_title'] ?>" required>
+                                    value="<?= $stock['stock_title'] ?>" required>
                             </div>
                             <div>
                                 <textarea name="stock_description" id="stock_description" placeholder="Описание барбера"
@@ -358,7 +312,7 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                 <div class="admin__block__form mb-3 mt-3" id="barbers_block">
                     <div class="mb-3 mt-3 d-flex justify-content-between align-items-center gap-3">
                         <h3 class="admin__block__title">Страница "Наши барберы"</h3>
-                        <a class="nav-link btnToggleBlock" id="toggleBarbers">Открыть/Закрыть</a>
+                        <a class="nav-link btnToggleBlock" id="toggleBarbers">Открыть/Закрыть таблицу</a>
                     </div>
                     <!-- Добавление нового барбера -->
                     <form class="d-flex align-items-center gap-3 admin__form"
@@ -431,9 +385,9 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                                 <h3 class="m-0">Изменение барбера</h3>
                             </div>
                             <div class="d-flex align-items-center gap-3">
-                                <input type="hidden" name="barber_id" value="< ?= $_GET['id_barber'] ?>">
+                                <input type="hidden" name="barber_id" value="<?= $_GET['id_barber'] ?>">
                                 <input type="text" name="barber_name" id="barber_name" placeholder="Фамилия Имя"
-                                    value="< ?= $barber['barber_name'] ?>" required>
+                                    value="<?= $barber['barber_name'] ?>" required>
                             </div>
                             <div>
                                 <textarea name="barber_description" id="barber_description" placeholder="Описание барбера"
@@ -458,7 +412,7 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                 <div class="admin__block__form mb-3 mt-3" id="user_statuses">
                     <div class="mb-3 mt-3 d-flex justify-content-between align-items-center gap-3">
                         <h3 class="admin__block__title">Статусы пользователей</h3>
-                        <a class="nav-link btnToggleBlock" id="toggleStatuses">Открыть/Закрыть</a>
+                        <a class="nav-link btnToggleBlock" id="toggleStatuses">Открыть/Закрыть таблицу</a>
                     </div>
                     <!-- Добавление новой статуса пользователя -->
                     <form class="d-flex align-items-center gap-3 admin__form"
@@ -520,10 +474,10 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                                 <h3 class="m-0">Изменение наименование статуса пользователя</h3>
                             </div>
                             <div>
-                                <input type="hidden" name="user_status_id" value="< ?= $_GET['id_user_statuses'] ?>">
+                                <input type="hidden" name="user_status_id" value="<?= $_GET['id_user_statuses'] ?>">
                                 <input type="text" name="user__change__status__name" id="user__change__status__name"
-                                    placeholder="Наименование статуса" value="<
-                                            ?= $userStatus['user__status__name'] ?>" required>
+                                    placeholder="Наименование статуса" value="<?= $userStatus['user__status__name'] ?>"
+                                    required>
                             </div>
                             <div>
                                 <button class="admin__table__btn" name="btnChangeUserStatusName"><i
@@ -542,7 +496,7 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                 <div class="admin__block__table mb-5" id="users">
                     <div class="mb-3 mt-3 d-flex justify-content-between align-items-center gap-3">
                         <h3 class="admin__block__title">Пользователи</h3>
-                        <a class="nav-link btnToggleBlock" id="toggleUsers">Открыть/Закрыть</a>
+                        <a class="nav-link btnToggleBlock" id="toggleUsers">Открыть/Закрыть таблицу</a>
                     </div>
                     <table class="table table-hover admin__table" style="display: none" id="table_users">
                         <thead>
@@ -636,7 +590,7 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                 <div class="admin__block__form mb-3 mt-3" id="services_categories_block">
                     <div class="mb-3 mt-3 d-flex justify-content-between align-items-center gap-3">
                         <h3 class="admin__block__title">Категории услуг</h3>
-                        <a class="nav-link btnToggleBlock" id="toggleCategories">Открыть/Закрыть</a>
+                        <a class="nav-link btnToggleBlock" id="toggleCategories">Открыть/Закрыть таблицу</a>
                     </div>
                     <!-- Добавление новой категории услуг -->
                     <form class="d-flex align-items-center gap-3 admin__form"
@@ -719,7 +673,7 @@ if ($_SESSION['user']['isAdmin'] != 1) {
                 <div class="admin__block__form mb-3 mt-3" id="pricelist">
                     <div class="mb-3 mt-3 d-flex justify-content-between align-items-center gap-3">
                         <h3 class="admin__block__title">Прайс-лист</h3>
-                        <a class="nav-link btnToggleBlock" id="togglePricelist">Открыть/Закрыть</a>
+                        <a class="nav-link btnToggleBlock" id="togglePricelist">Открыть/Закрыть таблицу</a>
                     </div>
                     <!-- Добавление новой услуги в прайс-лист -->
                     <?php
@@ -851,44 +805,6 @@ if ($_SESSION['user']['isAdmin'] != 1) {
 <?php
 include ("./vendor/components/footer.php");
 ?>
-<script>
-    jQuery(document).ready(function () {
-        $("#account").toggleClass('active');
-        $("#dropdown__admin").toggleClass('dropdown__active');
-
-        $('#toggleStocks').on('click', function () {
-            $('#table_stocks').fadeToggle(300);
-        });
-
-        $('#toggleBarbers').on('click', function () {
-            $('#table_barbers').fadeToggle(300);
-        });
-
-        $('#toggleStatuses').on('click', function () {
-            $('#table_statuses').fadeToggle(300);
-        });
-
-        $('#toggleUsers').on('click', function () {
-            $('#table_users').fadeToggle(300);
-        });
-
-        $('#toggleCategories').on('click', function () {
-            $('#table_categories').fadeToggle(300);
-        });
-
-        $('#togglePricelist').on('click', function () {
-            $('#table_pricelist').fadeToggle(300);
-        });
-
-        if ($(window.location.hash.indexOf('#') !== -1)) {
-            $('html,body').animate({ scrollTop: $(window.location.hash).offset().top - 83 }, 500);
-        }
-        var searchParams = new URLSearchParams(window.location.search);
-        if (searchParams.toString() === "") {
-        } else {
-            $('html,body').animate({ scrollTop: $(window.location.hash).offset().top - 83 }, 500);
-        }
-    })
-</script>
+<script src="./assets/scripts/script-admin-panel.js"></script>
 
 </html>
