@@ -52,8 +52,15 @@
                                 <a class="nav-link scrollto" href="./index.php#contacts">Контакты</a>
                             </li>
                             <hr>
+
                             <li class="nav-item d-lg-none">
-                                <a class="nav-link createAppointment" href="#">Оформить запись</a>
+                                <?php
+                                if (isset($_SESSION['user'])):
+                                    ?>
+                                    <a class="nav-link createAppointment" href="#">Оформить запись</a>
+                                <?php else: ?>
+                                    <a class="nav-link" href="./account.php">Оформить запись</a>
+                                <?php endif; ?>
                             </li>
                             <hr>
                         </ul>
@@ -62,7 +69,7 @@
                             if (!isset($_SESSION['user'])):
                                 ?>
                                 <li class="nav-item">
-                                    <a class="nav-link" id="account" href="./account.php">Аккаунт</a>
+                                    <a class="nav-link" id="account" href="./account.php">Личный кабинет</a>
                                 </li>
                                 <?php
                             else:
