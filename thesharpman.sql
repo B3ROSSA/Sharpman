@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Хост: 127.0.0.1:3306
--- Время создания: Май 01 2024 г., 00:20
+-- Время создания: Май 03 2024 г., 16:54
 -- Версия сервера: 8.0.30
 -- Версия PHP: 8.1.9
 
@@ -20,6 +20,151 @@ SET time_zone = "+00:00";
 --
 -- База данных: `thesharpman`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Структура таблицы `appointments`
+--
+
+CREATE TABLE `appointments` (
+  `id` int NOT NULL,
+  `user_id` int DEFAULT NULL,
+  `schedule_id` int NOT NULL,
+  `service_id` int DEFAULT NULL,
+  `time` time NOT NULL,
+  `status` tinyint NOT NULL DEFAULT '0',
+  `barber_id` int DEFAULT NULL,
+  `client_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `client_phone` varchar(18) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Дамп данных таблицы `appointments`
+--
+
+INSERT INTO `appointments` (`id`, `user_id`, `schedule_id`, `service_id`, `time`, `status`, `barber_id`, `client_name`, `client_phone`) VALUES
+(298449, 1, 17, 16, '10:00:00', 1, 4, NULL, NULL),
+(298450, NULL, 17, NULL, '11:00:00', 0, NULL, NULL, NULL),
+(298451, NULL, 17, NULL, '12:00:00', 0, NULL, NULL, NULL),
+(298452, NULL, 17, NULL, '13:00:00', 0, NULL, NULL, NULL),
+(298453, NULL, 17, NULL, '14:00:00', 0, NULL, NULL, NULL),
+(298454, NULL, 17, NULL, '15:00:00', 0, NULL, NULL, NULL),
+(298455, NULL, 17, NULL, '16:00:00', 0, NULL, NULL, NULL),
+(298456, NULL, 17, NULL, '17:00:00', 0, NULL, NULL, NULL),
+(298457, NULL, 17, NULL, '18:00:00', 0, NULL, NULL, NULL),
+(298458, NULL, 17, NULL, '19:00:00', 0, NULL, NULL, NULL),
+(298459, NULL, 17, NULL, '20:00:00', 0, NULL, NULL, NULL),
+(298460, NULL, 18, NULL, '10:00:00', 0, NULL, NULL, NULL),
+(298461, NULL, 18, NULL, '11:00:00', 0, NULL, NULL, NULL),
+(298462, NULL, 18, NULL, '12:00:00', 0, NULL, NULL, NULL),
+(298463, NULL, 18, NULL, '13:00:00', 0, NULL, NULL, NULL),
+(298464, NULL, 18, NULL, '14:00:00', 0, NULL, NULL, NULL),
+(298465, NULL, 18, NULL, '15:00:00', 0, NULL, NULL, NULL),
+(298466, NULL, 18, NULL, '16:00:00', 0, NULL, NULL, NULL),
+(298467, NULL, 18, NULL, '17:00:00', 0, NULL, NULL, NULL),
+(298468, NULL, 18, NULL, '18:00:00', 0, NULL, NULL, NULL),
+(298469, NULL, 18, NULL, '19:00:00', 0, NULL, NULL, NULL),
+(298470, NULL, 18, NULL, '20:00:00', 0, NULL, NULL, NULL),
+(298471, NULL, 19, NULL, '10:00:00', 0, NULL, NULL, NULL),
+(298472, NULL, 19, NULL, '11:00:00', 0, NULL, NULL, NULL),
+(298473, NULL, 19, NULL, '12:00:00', 0, NULL, NULL, NULL),
+(298474, NULL, 19, NULL, '13:00:00', 0, NULL, NULL, NULL),
+(298475, NULL, 19, NULL, '14:00:00', 0, NULL, NULL, NULL),
+(298476, NULL, 19, NULL, '15:00:00', 0, NULL, NULL, NULL),
+(298477, NULL, 19, NULL, '16:00:00', 0, NULL, NULL, NULL),
+(298478, NULL, 19, NULL, '17:00:00', 0, NULL, NULL, NULL),
+(298479, NULL, 19, NULL, '18:00:00', 0, NULL, NULL, NULL),
+(298480, NULL, 19, NULL, '19:00:00', 0, NULL, NULL, NULL),
+(298481, NULL, 19, NULL, '20:00:00', 0, NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Структура таблицы `appointments_barbers`
+--
+
+CREATE TABLE `appointments_barbers` (
+  `id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `full_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Дамп данных таблицы `appointments_barbers`
+--
+
+INSERT INTO `appointments_barbers` (`id`, `user_id`, `full_name`) VALUES
+(4, 2, 'борис усольцев'),
+(5, 4, 'иван злобин');
+
+-- --------------------------------------------------------
+
+--
+-- Структура таблицы `appointments_dates`
+--
+
+CREATE TABLE `appointments_dates` (
+  `id` int NOT NULL,
+  `date` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Дамп данных таблицы `appointments_dates`
+--
+
+INSERT INTO `appointments_dates` (`id`, `date`) VALUES
+(38, '2024-05-03'),
+(39, '2024-05-04'),
+(40, '2024-05-05'),
+(41, '2024-05-06'),
+(42, '2024-05-07'),
+(43, '2024-05-08'),
+(44, '2024-05-09'),
+(45, '2024-05-10'),
+(46, '2024-05-11'),
+(47, '2024-05-12'),
+(48, '2024-05-13'),
+(49, '2024-05-14'),
+(50, '2024-05-15'),
+(51, '2024-05-16'),
+(52, '2024-05-17'),
+(53, '2024-05-18'),
+(54, '2024-05-19'),
+(55, '2024-05-20'),
+(56, '2024-05-21'),
+(57, '2024-05-22'),
+(58, '2024-05-23'),
+(59, '2024-05-24'),
+(60, '2024-05-25'),
+(61, '2024-05-26'),
+(62, '2024-05-27'),
+(63, '2024-05-28'),
+(64, '2024-05-29'),
+(65, '2024-05-30'),
+(66, '2024-05-31'),
+(67, '2024-06-01');
+
+-- --------------------------------------------------------
+
+--
+-- Структура таблицы `appointments_schedule`
+--
+
+CREATE TABLE `appointments_schedule` (
+  `id` int NOT NULL,
+  `barber_id` int NOT NULL,
+  `date_id` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Дамп данных таблицы `appointments_schedule`
+--
+
+INSERT INTO `appointments_schedule` (`id`, `barber_id`, `date_id`) VALUES
+(17, 4, 39),
+(18, 5, 44),
+(19, 5, 47);
 
 -- --------------------------------------------------------
 
@@ -162,9 +307,10 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `isAdmin`, `user_status`, `surname`, `name`, `patronymic`, `email`, `phone`, `password`, `avatar`) VALUES
-(1, 0, 1, 'пуртов', 'евгений', 'сергеевич', 'berossa@list.ru', '+7 (111)-111-11-11', 'bf58ed35d81845bf6965d80bbbfb7a6b', '6630c0ae65a50.jpeg'),
-(2, 0, 1, 'усольцев', 'борис', 'евгеньевич', 'vermsar@gmail.com', '+7 (333)-333-33-33', 'e6053eb8d35e02ae40beeeacef203c1a', '662e81f26922e.jpeg'),
-(3, 1, 3, '', 'Администратор', NULL, 'admin@mail.ru', '+7 (777)-777-77-77', 'e020590f0e18cd6053d7ae0e0a507609', '6630ccba02b95.jpeg');
+(1, 0, 1, 'пуртов', 'евгений', 'сергеевич', 'berossa@list.ru', '+7 (111)-111-11-11', '4297f44b13955235245b2497399d7a93', '6630c0ae65a50.jpeg'),
+(2, 0, 2, 'усольцев', 'борис', 'евгеньевич', 'vermsar@gmail.com', '+7 (333)-333-33-33', 'e6053eb8d35e02ae40beeeacef203c1a', '662e81f26922e.jpeg'),
+(3, 1, 3, '', 'Администратор', NULL, 'admin@mail.ru', '+7 (777)-777-77-77', 'e020590f0e18cd6053d7ae0e0a507609', '6630ccba02b95.jpeg'),
+(4, 0, 2, 'злобин', 'иван', NULL, 'brbr@mail.ru', '+7 (111)-111-11-11', '51f1d86e0ac1c4e106cfcfbabfa7e269', 'default.png');
 
 -- --------------------------------------------------------
 
@@ -190,6 +336,37 @@ INSERT INTO `user_statuses` (`id`, `user__status__name`) VALUES
 --
 -- Индексы сохранённых таблиц
 --
+
+--
+-- Индексы таблицы `appointments`
+--
+ALTER TABLE `appointments`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `schedule_id` (`schedule_id`),
+  ADD KEY `service_id` (`service_id`),
+  ADD KEY `barber_id` (`barber_id`);
+
+--
+-- Индексы таблицы `appointments_barbers`
+--
+ALTER TABLE `appointments_barbers`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Индексы таблицы `appointments_dates`
+--
+ALTER TABLE `appointments_dates`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Индексы таблицы `appointments_schedule`
+--
+ALTER TABLE `appointments_schedule`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `barber_id` (`barber_id`),
+  ADD KEY `date_id` (`date_id`);
 
 --
 -- Индексы таблицы `barbers`
@@ -240,6 +417,30 @@ ALTER TABLE `user_statuses`
 --
 
 --
+-- AUTO_INCREMENT для таблицы `appointments`
+--
+ALTER TABLE `appointments`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=298482;
+
+--
+-- AUTO_INCREMENT для таблицы `appointments_barbers`
+--
+ALTER TABLE `appointments_barbers`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT для таблицы `appointments_dates`
+--
+ALTER TABLE `appointments_dates`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
+
+--
+-- AUTO_INCREMENT для таблицы `appointments_schedule`
+--
+ALTER TABLE `appointments_schedule`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+
+--
 -- AUTO_INCREMENT для таблицы `barbers`
 --
 ALTER TABLE `barbers`
@@ -273,7 +474,7 @@ ALTER TABLE `stocks`
 -- AUTO_INCREMENT для таблицы `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT для таблицы `user_statuses`
@@ -284,6 +485,28 @@ ALTER TABLE `user_statuses`
 --
 -- Ограничения внешнего ключа сохраненных таблиц
 --
+
+--
+-- Ограничения внешнего ключа таблицы `appointments`
+--
+ALTER TABLE `appointments`
+  ADD CONSTRAINT `appointments_ibfk_2` FOREIGN KEY (`schedule_id`) REFERENCES `appointments_schedule` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `appointments_ibfk_3` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `appointments_ibfk_4` FOREIGN KEY (`service_id`) REFERENCES `services` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `appointments_ibfk_5` FOREIGN KEY (`barber_id`) REFERENCES `appointments_barbers` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Ограничения внешнего ключа таблицы `appointments_barbers`
+--
+ALTER TABLE `appointments_barbers`
+  ADD CONSTRAINT `appointments_barbers_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Ограничения внешнего ключа таблицы `appointments_schedule`
+--
+ALTER TABLE `appointments_schedule`
+  ADD CONSTRAINT `appointments_schedule_ibfk_2` FOREIGN KEY (`date_id`) REFERENCES `appointments_dates` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `appointments_schedule_ibfk_3` FOREIGN KEY (`barber_id`) REFERENCES `appointments_barbers` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Ограничения внешнего ключа таблицы `services`
