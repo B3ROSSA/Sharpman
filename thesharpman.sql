@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Хост: 127.0.0.1:3306
--- Время создания: Май 03 2024 г., 16:54
+-- Время создания: Май 04 2024 г., 00:46
 -- Версия сервера: 8.0.30
 -- Версия PHP: 8.1.9
 
@@ -44,39 +44,36 @@ CREATE TABLE `appointments` (
 --
 
 INSERT INTO `appointments` (`id`, `user_id`, `schedule_id`, `service_id`, `time`, `status`, `barber_id`, `client_name`, `client_phone`) VALUES
-(298449, 1, 17, 16, '10:00:00', 1, 4, NULL, NULL),
-(298450, NULL, 17, NULL, '11:00:00', 0, NULL, NULL, NULL),
-(298451, NULL, 17, NULL, '12:00:00', 0, NULL, NULL, NULL),
-(298452, NULL, 17, NULL, '13:00:00', 0, NULL, NULL, NULL),
-(298453, NULL, 17, NULL, '14:00:00', 0, NULL, NULL, NULL),
-(298454, NULL, 17, NULL, '15:00:00', 0, NULL, NULL, NULL),
-(298455, NULL, 17, NULL, '16:00:00', 0, NULL, NULL, NULL),
-(298456, NULL, 17, NULL, '17:00:00', 0, NULL, NULL, NULL),
-(298457, NULL, 17, NULL, '18:00:00', 0, NULL, NULL, NULL),
-(298458, NULL, 17, NULL, '19:00:00', 0, NULL, NULL, NULL),
-(298459, NULL, 17, NULL, '20:00:00', 0, NULL, NULL, NULL),
-(298460, NULL, 18, NULL, '10:00:00', 0, NULL, NULL, NULL),
-(298461, NULL, 18, NULL, '11:00:00', 0, NULL, NULL, NULL),
-(298462, NULL, 18, NULL, '12:00:00', 0, NULL, NULL, NULL),
-(298463, NULL, 18, NULL, '13:00:00', 0, NULL, NULL, NULL),
-(298464, NULL, 18, NULL, '14:00:00', 0, NULL, NULL, NULL),
-(298465, NULL, 18, NULL, '15:00:00', 0, NULL, NULL, NULL),
-(298466, NULL, 18, NULL, '16:00:00', 0, NULL, NULL, NULL),
-(298467, NULL, 18, NULL, '17:00:00', 0, NULL, NULL, NULL),
-(298468, NULL, 18, NULL, '18:00:00', 0, NULL, NULL, NULL),
-(298469, NULL, 18, NULL, '19:00:00', 0, NULL, NULL, NULL),
-(298470, NULL, 18, NULL, '20:00:00', 0, NULL, NULL, NULL),
-(298471, NULL, 19, NULL, '10:00:00', 0, NULL, NULL, NULL),
-(298472, NULL, 19, NULL, '11:00:00', 0, NULL, NULL, NULL),
-(298473, NULL, 19, NULL, '12:00:00', 0, NULL, NULL, NULL),
-(298474, NULL, 19, NULL, '13:00:00', 0, NULL, NULL, NULL),
-(298475, NULL, 19, NULL, '14:00:00', 0, NULL, NULL, NULL),
-(298476, NULL, 19, NULL, '15:00:00', 0, NULL, NULL, NULL),
-(298477, NULL, 19, NULL, '16:00:00', 0, NULL, NULL, NULL),
-(298478, NULL, 19, NULL, '17:00:00', 0, NULL, NULL, NULL),
-(298479, NULL, 19, NULL, '18:00:00', 0, NULL, NULL, NULL),
-(298480, NULL, 19, NULL, '19:00:00', 0, NULL, NULL, NULL),
-(298481, NULL, 19, NULL, '20:00:00', 0, NULL, NULL, NULL);
+(298492, NULL, 21, NULL, '10:00:00', 0, NULL, NULL, NULL),
+(298493, NULL, 21, NULL, '11:00:00', 0, NULL, NULL, NULL),
+(298494, NULL, 21, NULL, '12:00:00', 0, NULL, NULL, NULL),
+(298495, NULL, 21, NULL, '13:00:00', 0, NULL, NULL, NULL),
+(298496, NULL, 21, NULL, '14:00:00', 0, NULL, NULL, NULL),
+(298497, NULL, 21, NULL, '15:00:00', 0, NULL, NULL, NULL),
+(298498, NULL, 21, NULL, '16:00:00', 0, NULL, NULL, NULL),
+(298499, NULL, 21, NULL, '17:00:00', 0, NULL, NULL, NULL),
+(298500, NULL, 21, NULL, '18:00:00', 0, NULL, NULL, NULL),
+(298501, NULL, 21, NULL, '19:00:00', 0, NULL, NULL, NULL),
+(298502, NULL, 22, NULL, '10:00:00', 0, NULL, NULL, NULL),
+(298503, NULL, 22, NULL, '11:00:00', 0, NULL, NULL, NULL),
+(298504, NULL, 22, NULL, '12:00:00', 0, NULL, NULL, NULL),
+(298505, NULL, 22, NULL, '13:00:00', 0, NULL, NULL, NULL),
+(298506, NULL, 22, NULL, '14:00:00', 0, NULL, NULL, NULL),
+(298507, NULL, 22, NULL, '15:00:00', 0, NULL, NULL, NULL),
+(298508, NULL, 22, NULL, '16:00:00', 0, NULL, NULL, NULL),
+(298509, NULL, 22, NULL, '17:00:00', 0, NULL, NULL, NULL),
+(298510, NULL, 22, NULL, '18:00:00', 0, NULL, NULL, NULL),
+(298511, NULL, 22, NULL, '19:00:00', 0, NULL, NULL, NULL),
+(298512, NULL, 23, NULL, '10:00:00', 0, NULL, NULL, NULL),
+(298513, NULL, 23, NULL, '11:00:00', 0, NULL, NULL, NULL),
+(298514, NULL, 23, NULL, '12:00:00', 0, NULL, NULL, NULL),
+(298515, NULL, 23, NULL, '13:00:00', 0, NULL, NULL, NULL),
+(298516, NULL, 23, NULL, '14:00:00', 0, NULL, NULL, NULL),
+(298517, NULL, 23, NULL, '15:00:00', 0, NULL, NULL, NULL),
+(298518, NULL, 23, NULL, '16:00:00', 0, NULL, NULL, NULL),
+(298519, NULL, 23, NULL, '17:00:00', 0, NULL, NULL, NULL),
+(298520, NULL, 23, NULL, '18:00:00', 0, NULL, NULL, NULL),
+(298521, NULL, 23, NULL, '19:00:00', 0, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -114,7 +111,6 @@ CREATE TABLE `appointments_dates` (
 --
 
 INSERT INTO `appointments_dates` (`id`, `date`) VALUES
-(38, '2024-05-03'),
 (39, '2024-05-04'),
 (40, '2024-05-05'),
 (41, '2024-05-06'),
@@ -143,7 +139,8 @@ INSERT INTO `appointments_dates` (`id`, `date`) VALUES
 (64, '2024-05-29'),
 (65, '2024-05-30'),
 (66, '2024-05-31'),
-(67, '2024-06-01');
+(67, '2024-06-01'),
+(68, '2024-06-02');
 
 -- --------------------------------------------------------
 
@@ -162,9 +159,9 @@ CREATE TABLE `appointments_schedule` (
 --
 
 INSERT INTO `appointments_schedule` (`id`, `barber_id`, `date_id`) VALUES
-(17, 4, 39),
-(18, 5, 44),
-(19, 5, 47);
+(21, 4, 61),
+(22, 4, 62),
+(23, 4, 63);
 
 -- --------------------------------------------------------
 
@@ -239,7 +236,8 @@ INSERT INTO `services` (`id`, `service_name`, `service_category`, `service_price
 (13, 'Друг + Друг', 3, '2000'),
 (14, 'Папа + Сын', 3, '1700'),
 (15, 'Стрижка + Оформление бороды', 3, '1700'),
-(16, 'Стрижка + королевское бритьё', 3, '1800');
+(16, 'Стрижка + королевское бритьё', 3, '1800'),
+(21, 'новая услуга', 1, '1111-9999');
 
 -- --------------------------------------------------------
 
@@ -307,9 +305,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `isAdmin`, `user_status`, `surname`, `name`, `patronymic`, `email`, `phone`, `password`, `avatar`) VALUES
-(1, 0, 1, 'пуртов', 'евгений', 'сергеевич', 'berossa@list.ru', '+7 (111)-111-11-11', '4297f44b13955235245b2497399d7a93', '6630c0ae65a50.jpeg'),
+(1, 0, 1, 'пуртов', 'евгений', 'сергеевич', 'berossa@list.ru', '+7 (111)-111-11-11', '4297f44b13955235245b2497399d7a93', '66352b653f1c8.jpeg'),
 (2, 0, 2, 'усольцев', 'борис', 'евгеньевич', 'vermsar@gmail.com', '+7 (333)-333-33-33', 'e6053eb8d35e02ae40beeeacef203c1a', '662e81f26922e.jpeg'),
-(3, 1, 3, '', 'Администратор', NULL, 'admin@mail.ru', '+7 (777)-777-77-77', 'e020590f0e18cd6053d7ae0e0a507609', '6630ccba02b95.jpeg'),
+(3, 1, 3, '', 'Администратор', NULL, 'admin@mail.ru', '+7 (777)-777-77-77', 'e020590f0e18cd6053d7ae0e0a507609', '66351e09bb4e8.jpeg'),
 (4, 0, 2, 'злобин', 'иван', NULL, 'brbr@mail.ru', '+7 (111)-111-11-11', '51f1d86e0ac1c4e106cfcfbabfa7e269', 'default.png');
 
 -- --------------------------------------------------------
@@ -420,7 +418,7 @@ ALTER TABLE `user_statuses`
 -- AUTO_INCREMENT для таблицы `appointments`
 --
 ALTER TABLE `appointments`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=298482;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=298522;
 
 --
 -- AUTO_INCREMENT для таблицы `appointments_barbers`
@@ -432,13 +430,13 @@ ALTER TABLE `appointments_barbers`
 -- AUTO_INCREMENT для таблицы `appointments_dates`
 --
 ALTER TABLE `appointments_dates`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=69;
 
 --
 -- AUTO_INCREMENT для таблицы `appointments_schedule`
 --
 ALTER TABLE `appointments_schedule`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT для таблицы `barbers`
@@ -456,13 +454,13 @@ ALTER TABLE `newsletter`
 -- AUTO_INCREMENT для таблицы `services`
 --
 ALTER TABLE `services`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT для таблицы `services_categories`
 --
 ALTER TABLE `services_categories`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT для таблицы `stocks`
