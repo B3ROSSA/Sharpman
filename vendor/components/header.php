@@ -51,8 +51,12 @@
                             <li class="nav-item">
                                 <a class="nav-link scrollto" href="./index.php#contacts">Контакты</a>
                             </li>
+                            <hr>
+                            <li class="nav-item d-lg-none">
+                                <a class="nav-link createAppointment" href="#">Оформить запись</a>
+                            </li>
+                            <hr>
                         </ul>
-                        <hr>
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 header__account">
                             <?php
                             if (!isset($_SESSION['user'])):
@@ -72,6 +76,34 @@
                                         <ul class="dropdown-menu dropdown-menu-lg-end">
                                             <li id="dropdown__account"><a class="dropdown-item btn__form"
                                                     href="./profile.php">Личный кабинет</a>
+                                            </li>
+                                            <?php
+                                            if ($_SESSION['user']['isAdmin'] != 1):
+                                                $userAppointments = $link->query("SELECT `appointments_barbers`.*, `appointments_schedule`.*, `appointments_dates`.*, `services`.*, `appointments`.*, DATE_FORMAT(`time`, '%H:%i') AS `appointment_time`, DATE_FORMAT(`date`, '%d.%m.%Y') AS `appointment_date`
+                                                FROM `appointments` 
+                                                    LEFT JOIN `appointments_barbers` ON `appointments`.`barber_id` = `appointments_barbers`.`id` 
+                                                    LEFT JOIN `appointments_schedule` ON `appointments`.`schedule_id` = `appointments_schedule`.`id` 
+                                                    LEFT JOIN `appointments_dates` ON `appointments_schedule`.`date_id` = `appointments_dates`.`id` 
+                                                    LEFT JOIN `services` ON `appointments`.`service_id` = `services`.`id` WHERE `appointments`.`user_id` = '{$_SESSION['user']['id']}'");
+
+                                                $barberAppointments = $link->query("SELECT  `users`.*, `appointments_barbers`.*, `appointments_schedule`.*, `appointments_dates`.*, `services`.*, `appointments`.*, DATE_FORMAT(`time`, '%H:%i') AS `appointment_time`, DATE_FORMAT(`date`, '%d.%m.%Y') AS `appointment_date`
+                                                FROM `appointments` 
+                                                    LEFT JOIN `users` ON `appointments`.`user_id` = `users`.`id` 
+                                                    LEFT JOIN `appointments_barbers` ON `appointments`.`barber_id` = `appointments_barbers`.`id` 
+                                                    LEFT JOIN `appointments_schedule` ON `appointments`.`schedule_id` = `appointments_schedule`.`id` 
+                                                    LEFT JOIN `appointments_dates` ON `appointments_schedule`.`date_id` = `appointments_dates`.`id` 
+                                                    LEFT JOIN `services` ON `appointments`.`service_id` = `services`.`id` WHERE `appointments_barbers`.`user_id` = '{$_SESSION['user']['id']}';");
+                                                if ($userAppointments->num_rows > 0 || $barberAppointments->num_rows > 0):
+                                                    ?>
+                                                    <li id="dropdown__account"><a class="dropdown-item btn__form"
+                                                            href="./profile.php#appointments">Мои записи</a>
+                                                    </li>
+
+                                                <?php endif; endif; ?>
+
+                                            <li id="dropdown__account">
+                                                <a class="dropdown-item btn__form createAppointment" href="#">Оформить
+                                                    запись</a>
                                             </li>
                                             <?php
                                             if ($_SESSION['user']['isAdmin'] == 1):
@@ -104,6 +136,19 @@
             </nav>
         </div>
     </header>
+    <?php
+    if (isset($_SESSION['user'])):
+        ?>
+        <a href="#" class="appointment__btn createAppointment">
+            <img class="appointment__circle" src="./assets/img/icons/appointment__circle.svg" alt="circle">
+        </a>
+        <?php
+    else:
+        ?>
+        <a href="./account.php" class="appointment__btn">
+            <img class="appointment__circle" src="./assets/img/icons/appointment__circle.svg" alt="circle">
+        </a>
+    <?php endif; ?>
     <a class="back-to-top"></a>
     <!-- Онлайн-запись -->
     <div class="modal fade modal__appointment" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false"

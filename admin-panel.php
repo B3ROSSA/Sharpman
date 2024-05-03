@@ -1,8 +1,9 @@
 <?php
-include ("./vendor/components/header.php");
+include ('./vendor/components/core.php');
 if ($_SESSION['user']['isAdmin'] != 1) {
     header('location: index.php');
 }
+include ("./vendor/components/header.php");
 ?>
 
 <section class="section__profile">

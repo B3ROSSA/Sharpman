@@ -1,3 +1,11 @@
+if (window.location.hash != ''){
+    window.hashName = window.location.hash;
+    window.location.hash = '';
+    history.pushState('', document.title, window.location.pathname);
+    $(document).ready(function() {
+        $('html').animate({scrollTop: $(window.hashName).offset().top-83}, 500, function() {});
+    });
+}
 jQuery(document).ready(function () {
     //Инициализация WOW
     new WOW().init();

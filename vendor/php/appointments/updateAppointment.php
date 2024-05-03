@@ -5,5 +5,5 @@ if (isset($_POST['appointment_id'])) {
     $id = $_POST['appointment_id'];
     $appointment = $link->query("UPDATE `appointments` SET `user_id` = '{$_SESSION['user']['id']}',`service_id` = '{$_POST['appointment_services']}', `status` = '1', `barber_id` = '{$_POST['appointment_barbers']}' WHERE `id` = '$id'");
 }
-header("Location:" . $_SERVER['HTTP_REFERER']);
+header("location: ../../../profile.php#appointments");
 ?>

@@ -15,17 +15,17 @@ $("#formRestorePass__email").on("submit", function (e) {
             if (data.indexOf("Некорректный E-Mail!")) {
                 $("#form__errors").hide();
                 $("#successMessageForm").html("<i class='fa-regular fa-face-smile'></i>" + data);
-                $("#form__success").fadeToggle(300);
+                $("#form__success").fadeIn(300);
                 setTimeout(function () {
-                    $("#form__success").fadeToggle(300);
+                    $("#form__success").fadeOut(300);
                 }, 5000);
                 $("#formRestorePass__email").hide();
                 $("#formRestorePass__code").fadeIn(300);
             } else {
                 $("#errorMessageForm").html("<i class='fa-regular fa-face-angry'></i>" + data);
-                $("#form__errors").fadeToggle(300);
+                $("#form__errors").fadeIn(300);
                 setTimeout(function () {
-                    $("#form__errors").fadeToggle(300);
+                    $("#form__errors").fadeOut(300);
                 }, 5000);
             }
         },

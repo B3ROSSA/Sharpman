@@ -48,7 +48,13 @@ include ("./vendor/components/header.php");
                             </p>
                         </div>
                         <div class="d-flex justify-content-center justify-content-md-end barber__button">
-                            <a href="#" class="button__link createAppointment">Записаться</a>
+                            <?php
+                            if (isset($_SESSION['user'])):
+                                ?>
+                                <a href="#" class="button__link createAppointment">Записаться</a>
+                            <?php else: ?>
+                                <a href="./account.php" class="button__link">Записаться</a>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

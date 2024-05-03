@@ -15,18 +15,18 @@ $("#formAuth").on("submit", function (e) {
             if (data.indexOf("Неправильный логин или пароль!")) {
                 $("#form__errors").hide();
                 $("#successMessageForm").html("<i class='fa-regular fa-face-smile'></i>" + data);
-                $("#form__success").fadeToggle(300);
+                $("#form__success").fadeIn(300);
                 setTimeout(function () {
-                    $("#form__success").fadeToggle(300);
-                }, 1000);
+                    $("#form__success").fadeOut(300);
+                }, 2000);
                 setTimeout(function () {
                     window.location.replace('profile.php');
-                }, 2000)
+                }, 3000)
             } else {
                 $("#errorMessageForm").html("<i class='fa-regular fa-face-angry'></i>" + data);
-                $("#form__errors").fadeToggle(300);
+                $("#form__errors").fadeIn(300);
                 setTimeout(function () {
-                    $("#form__errors").fadeToggle(300);
+                    $("#form__errors").fadeOut(300);
                 }, 5000);
             }
         },

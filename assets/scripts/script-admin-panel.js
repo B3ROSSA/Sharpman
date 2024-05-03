@@ -75,14 +75,14 @@
     }
 
     // Якоря
-    if (window.location.hash!='') {
+if (window.location.hash != '')
+{
     window.hashName = window.location.hash;
     window.location.hash = '';
     $(document).ready(function() {
-        $('html').animate({scrollTop: $(window.hashName).offset().top - 83}, 500, function() {
-        });
+        $('html').animate({scrollTop: $(window.hashName).offset().top - 83}, 500, function() {});
     });
-}
+    }
     // Открытие таблиц
     jQuery(document).ready(function () {
         $("#account").toggleClass('active');

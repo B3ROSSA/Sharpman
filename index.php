@@ -7,7 +7,13 @@ include ("./vendor/components/header.php");
     <div class="container-fluid">
         <div class="section__hero__body wow fadeInDown">
             <img src="./assets/img/logos/logo__hero.svg" alt="logo">
-            <a href="#" class="btn__appointment createAppointment">Записаться</a>
+            <?php
+            if (isset($_SESSION['user'])):
+                ?>
+                <a href="#" class="btn__appointment createAppointment">Записаться</a>
+            <?php else: ?>
+                <a href="./account.php" class="btn__appointment">Записаться</a>
+            <?php endif; ?>
         </div>
     </div>
 </section>
@@ -36,7 +42,7 @@ include ("./vendor/components/header.php");
                         <p class="service">
                             <?= $value['service_name'] ?>
                             <span class="service__price"><?= $value['service_price'] ?> р</span>
-                            </p>
+                        </p>
                     <?php endforeach; ?>
                 </li>
             </ul>
@@ -52,7 +58,7 @@ include ("./vendor/components/header.php");
                         <p class="service">
                             <?= $value['service_name'] ?>
                             <span class="service__price"><?= $value['service_price'] ?> р</span>
-                            </p>
+                        </p>
                     <?php endforeach; ?>
                 </li>
             </ul>
@@ -68,13 +74,19 @@ include ("./vendor/components/header.php");
                         <p class="service">
                             <?= $value['service_name'] ?>
                             <span class="service__price"><?= $value['service_price'] ?> р</span>
-                            </p>
+                        </p>
                     <?php endforeach; ?>
                 </li>
             </ul>
         </div>
         <div class="row pricelist__button d-flex justify-content-center wow fadeInDown">
-            <a href="#" class="button__link createAppointment">Оформить запись</a>
+            <?php
+            if (isset($_SESSION['user'])):
+                ?>
+                <a href="#" class="button__link createAppointment">Оформить запись</a>
+            <?php else: ?>
+                <a href="./account.php" class="button__link">Оформить запись</a>
+            <?php endif; ?>
         </div>
     </div>
 </section>

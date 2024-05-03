@@ -15,18 +15,18 @@ $("#formRestorePass__newPass").on("submit", function (e) {
             if (data.indexOf("Пароли не совпадают!")) {
                 $("#form__errors").hide();
                 $("#successMessageForm").html("<i class='fa-regular fa-face-smile'></i>" + data);
-                $("#form__success").fadeToggle(300);
+                $("#form__success").fadeIn(300);
                 setTimeout(function () {
-                    $("#form__success").fadeToggle(300);
+                    $("#form__success").fadeOut(300);
                 }, 5000);
                 $("#formRestorePass__newPass").hide();
                 $('#form__auth__toggler').toggleClass('form__toggler__active');
                 $('#formAuth').fadeIn(500);
             } else {
                 $("#errorMessageForm").html("<i class='fa-regular fa-face-angry'></i>" + data);
-                $("#form__errors").fadeToggle(300);
+                $("#form__errors").fadeIn(300);
                 setTimeout(function () {
-                    $("#form__errors").fadeToggle(300);
+                    $("#form__errors").fadeOut(300);
                 }, 5000);
             }
         },
