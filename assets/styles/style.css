@@ -531,6 +531,22 @@ footer ul {
     letter-spacing: 2px;
 }
 
+/* Контакты в футере */
+.footer__contacts .nav-link {
+    padding: 0;
+    color: var(--white);
+    letter-spacing: 1px;
+    line-height: normal;
+}
+
+.footer__contact {
+    font-size: 20px;
+}
+
+.footer__contact i {
+    color: var(--accent-1);
+}
+
 /* Лампочки */
 .lamp__1,
 .lamp__2 {

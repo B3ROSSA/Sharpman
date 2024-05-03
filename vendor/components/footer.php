@@ -49,14 +49,34 @@
                     </form>
                 </div>
 
-                <!-- Мы в соц. сетях -->
+                <!-- Связь с нами -->
                 <div class="col-sm-12 col-lg-4 mt-5 mt-lg-0 footer__social__links wow fadeInLeft">
-                    <h2 class="text-center text-lg-end">Мы в социальных сетях</h2>
-                    <div class="social__links d-flex justify-content-center gap-3 justify-content-lg-end">
-                        <a href="#"><i class="fa-brands fa-pinterest"></i></a>
-                        <a href="#"><i class="fa-brands fa-vk"></i></a>
-                        <a href="#"><i class="fa-brands fa-telegram"></i></a>
-                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <div>
+                        <h2 class="text-center text-lg-end">Свяжитесь с нами</h2>
+                        <!-- Контакты -->
+                        <div class="footer__contacts d-flex gap-2 flex-column align-items-center align-items-lg-end mb-3">
+                            <div class="d-flex align-items-center gap-2 footer__contact">
+                                <i class="fa-solid fa-phone footer__contact__info__icon" aria-hidden="true"></i>
+                                <a class="nav-link footer__contact__link" href="tel:+79081149616">+7-908-114-96-16</a>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 footer__contact">
+                                <i class="fa-solid fa-location-dot footer__contact__info__icon" aria-hidden="true"></i>
+                                <a class="nav-link footer__contact__link" href="https://clck.ru/3ASP7q">ул.
+                                    Карла Либкнехта, 3/12к1</a>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 footer__contact">
+                                <i class="fa-solid fa-envelope footer__contact__info__icon" aria-hidden="true"></i>
+                                <a class="nav-link footer__contact__link"
+                                    href="mailto:thesharpman@mail.ru">thesharpman@mail.ru</a>
+                            </div>
+                        </div>
+                        <!-- Мы в соц. сетях -->
+                        <div class="social__links d-flex justify-content-center gap-3 justify-content-lg-end">
+                            <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+                            <a href="#"><i class="fa-brands fa-vk"></i></a>
+                            <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
                     </div>
                 </div>
             </div>

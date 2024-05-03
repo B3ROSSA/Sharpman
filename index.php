@@ -202,9 +202,7 @@ include ("./vendor/components/header.php");
                                 class="fa-solid fa-location-dot contact__info__icon"></i>
                             <p>Находимся здесь:</p>
                         </div>
-                        <a class="contact__body"
-                            href="https://yandex.ru/maps/?um=constructor%3A8e37f7dd5d51a909ab7fb50973acbf91fb7c73f72ed006c95dec174e4a590719&source=constructorLink">ул.
-                            Карла Либкнехта, 3/12к1</a>
+                        <a class="contact__body" href="https://clck.ru/3ASP7q">ул.Карла Либкнехта, 3/12к1</a>
                     </div>
                 </div>
             </div>
