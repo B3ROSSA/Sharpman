@@ -8,14 +8,14 @@ include ("./vendor/components/header.php");
 
 <div class="d-flex flex-column align-items-center admin__nav__block">
     <p>Навигация</p>
-    <a class="scrollto" href="#all_appointments_block">Все записи</a>
-    <a class="scrollto" href="#schedule_block">Расписание барберов</a>
-    <a class="scrollto" href="#stocks_block">Страница "Акции"</a>
-    <a class="scrollto" href="#barbers_block">Страница "Наши барберы"</a>
-    <a class="scrollto" href="#user_statuses">Статусы пользователей</a>
-    <a class="scrollto" href="#users">Пользователи</a>
-    <a class="scrollto" href="#services_categories_block">Категории услуг</a>
-    <a class="scrollto" href="#pricelist">Прайс-лист</a>
+    <a class="admin__scrollto" href="#all_appointments_block">Все записи</a>
+    <a class="admin__scrollto" href="#schedule_block">Расписание барберов</a>
+    <a class="admin__scrollto" href="#stocks_block">Страница "Акции"</a>
+    <a class="admin__scrollto" href="#barbers_block">Страница "Наши барберы"</a>
+    <a class="admin__scrollto" href="#user_statuses">Статусы пользователей</a>
+    <a class="admin__scrollto" href="#users">Пользователи</a>
+    <a class="admin__scrollto" href="#services_categories_block">Категории услуг</a>
+    <a class="admin__scrollto" href="#pricelist">Прайс-лист</a>
 </div>
 
 <section class="section__profile">
@@ -819,6 +819,5 @@ include ("./vendor/components/header.php");
 include ("./vendor/components/footer.php");
 ?>
 <script src="./assets/scripts/script-admin-panel.js"></script>
-<script src="./assets/scripts/smooth-scroll.js"></script>
 
 </html>

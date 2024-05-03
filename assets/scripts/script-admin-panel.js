@@ -85,6 +85,10 @@ if (window.location.hash != '')
     }
     // Открытие таблиц
 jQuery(document).ready(function () {
+    $(".admin__scrollto").click(function(event){     
+        event.preventDefault();
+        $('html,body').animate({scrollTop:$(this.hash).offset().top - 83}, 500);
+    });
     $(".appointment__btn").hide();
     $(".back-to-top").css('bottom', '30px');
     $(".back-to-top").css('right', '30px');
