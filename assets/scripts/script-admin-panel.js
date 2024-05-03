@@ -84,7 +84,10 @@ if (window.location.hash != '')
     });
     }
     // Открытие таблиц
-    jQuery(document).ready(function () {
+jQuery(document).ready(function () {
+    $(".appointment__btn").hide();
+    $(".back-to-top").css('bottom', '30px');
+    $(".back-to-top").css('right', '30px');
         $("#account").toggleClass('active');
         $("#dropdown__admin").toggleClass('dropdown__active');
 

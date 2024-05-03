@@ -6,6 +6,18 @@ if ($_SESSION['user']['isAdmin'] != 1) {
 include ("./vendor/components/header.php");
 ?>
 
+<div class="d-flex flex-column align-items-center admin__nav__block">
+    <p>Навигация</p>
+    <a class="scrollto" href="#all_appointments_block">Все записи</a>
+    <a class="scrollto" href="#schedule_block">Расписание барберов</a>
+    <a class="scrollto" href="#stocks_block">Страница "Акции"</a>
+    <a class="scrollto" href="#barbers_block">Страница "Наши барберы"</a>
+    <a class="scrollto" href="#user_statuses">Статусы пользователей</a>
+    <a class="scrollto" href="#users">Пользователи</a>
+    <a class="scrollto" href="#services_categories_block">Категории услуг</a>
+    <a class="scrollto" href="#pricelist">Прайс-лист</a>
+</div>
+
 <section class="section__profile">
     <div class="container">
         <div class="row">
@@ -146,7 +158,7 @@ include ("./vendor/components/header.php");
                             <h3 class="m-0">Добавление рабочих дней для барбера</h3>
                         </div>
                         <div>
-                            <select name="all_barbers" id="all_barbers">
+                            <select name="all_barbers" id="all_barbers" required>
                                 <option selected disabled>Барберы</option>
                                 <?php
                                 $allBarbers = $link->query("SELECT * FROM `appointments_barbers`");
@@ -157,7 +169,7 @@ include ("./vendor/components/header.php");
                             </select>
                         </div>
                         <div>
-                            <select name="all_dates" id="all_dates">
+                            <select name="all_dates" id="all_dates" required>
                                 <option selected disabled>Даты</option>
                                 <?php
                                 $allDates = $link->query("SELECT *, DATE_FORMAT(`date`, '%d.%m.%Y') AS `appointment_date` FROM `appointments_dates`");
@@ -231,7 +243,7 @@ include ("./vendor/components/header.php");
                                 required></textarea>
                         </div>
                         <div>
-                            <input type="file" name="stock_img" placeholder="Картинка">
+                            <input type="file" name="stock_img" placeholder="Картинка" required>
                         </div>
                         <div>
                             <button class="admin__table__btn" name="btnAddStock"><i class="fa-solid fa-check"></i>
@@ -329,7 +341,7 @@ include ("./vendor/components/header.php");
                                 required></textarea>
                         </div>
                         <div>
-                            <input type="file" name="barber_img" placeholder="Аватар">
+                            <input type="file" name="barber_img" placeholder="Аватар" required>
                         </div>
                         <div>
                             <button class="admin__table__btn" name="btnAddService"><i class="fa-solid fa-check"></i>
@@ -700,7 +712,7 @@ include ("./vendor/components/header.php");
                         </div>
                         <div>
                             <input type="text" name="service__name" id="service__name" placeholder="Наименование услуги"
-                                pattern="[A-Za-zА-Яа-яЁё0-9]{3,}" required>
+                                pattern="[A-Za-zА-Яа-яЁё0-9/s]{3,}" required>
                         </div>
                         <div>
                             <input type="text" name="service__price" id="service__price" placeholder="Цена"
@@ -807,5 +819,6 @@ include ("./vendor/components/header.php");
 include ("./vendor/components/footer.php");
 ?>
 <script src="./assets/scripts/script-admin-panel.js"></script>
+<script src="./assets/scripts/smooth-scroll.js"></script>
 
 </html>
