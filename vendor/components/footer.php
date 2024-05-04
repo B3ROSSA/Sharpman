@@ -13,19 +13,19 @@
                     <h2 class="text-start">Меню навигации</h2>
                     <ul class="footer__nav d-flex flex-column gap-1">
                         <li class="footer__nav__item">
-                            <a href="#" class="nav-link">Главная</a>
+                            <a href="./index.php" class="nav-link">Главная</a>
                         </li>
                         <li class="footer__nav__item">
-                            <a href="#" class="nav-link">Прайс-лист</a>
+                            <a href="./index.php#pricelist" class="nav-link">Прайс-лист</a>
                         </li>
                         <li class="footer__nav__item">
-                            <a href="#" class="nav-link">Акции</a>
+                            <a href="./stocks.php" class="nav-link">Акции</a>
                         </li>
                         <li class="footer__nav__item">
-                            <a href="#" class="nav-link">Наши барберы</a>
+                            <a href="./barbers.php" class="nav-link">Наши барберы</a>
                         </li>
                         <li class="footer__nav__item">
-                            <a href="#" class="nav-link">Контакты</a>
+                            <a href="./index.php#contacts" class="nav-link">Контакты</a>
                         </li>
                     </ul>
                 </div>
