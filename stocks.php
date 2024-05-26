@@ -7,7 +7,7 @@ include ("./vendor/components/header.php");
         <div class="lamp__1">
             <img class="lamp__long" src="./assets/img/sections/lamp__long.svg" alt="lamp">
         </div>
-        <div class="lamp__3">
+        <div class="lamp__2">
             <img class="lamp__long" src="./assets/img/sections/lamp__long.svg" alt="lamp">
         </div>
     </div>
